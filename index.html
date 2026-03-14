@@ -1,0 +1,6821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex & Jamie's Wedding</title>
+<style>
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    background-color: #F5E6D3;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="%23F5E6D3"/><path d="M0,0 L100,100" stroke="%235D4037" stroke-width="0.5" opacity="0.05"/><path d="M100,0 L0,100" stroke="%235D4037" stroke-width="0.5" opacity="0.05"/><path d="M50,0 L50,100" stroke="%235D4037" stroke-width="0.3" opacity="0.03"/><path d="M0,50 L100,50" stroke="%235D4037" stroke-width="0.3" opacity="0.03"/></svg>');
+    background-repeat: repeat;
+}
+
+/* Landing Page Styles */
+.landing-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-image: url('https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    z-index: 1000;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.landing-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+
+.landing-page::after {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 2rem;
+    opacity: 0.3;
+    z-index: 1;
+    animation: float 10s infinite ease-in-out;
+}
+
+.landing-page .cultural-decoration {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 1.8rem;
+    opacity: 0.4;
+    z-index: 1;
+    animation: float 8s infinite ease-in-out reverse;
+}
+
+.landing-content {
+    max-width: 800px;
+    padding: 0;
+    animation: fadeInUp 1.2s ease;
+}
+
+.wedding-title {
+    font-size: 3.5rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.couple-names {
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin: 1.5rem 0;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+    color: #fff;
+}
+
+.wedding-date {
+    font-size: 1.8rem;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.open-invitation-btn {
+    background: rgba(255, 255, 255, 0.9);
+    color: #5D4037;
+    border: none;
+    padding: 1.2rem 3rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    letter-spacing: 1px;
+    border: 2px solid #D4AF37;
+}
+
+.open-invitation-btn:hover {
+    background: white;
+    color: #8B4513;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+    border-color: #8B4513;
+}
+
+.open-invitation-btn:active {
+    transform: translateY(-2px);
+}
+
+/* Main Content Styles */
+.main-content {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    padding: 0;
+    background: linear-gradient(135deg, #F5E6D3, #E8D0B3);
+    min-height: 100vh;
+    width: 100%;
+}
+
+.main-content.show {
+    display: block;
+    opacity: 1;
+}
+
+.container {
+    background: white;
+    max-width: 100%;
+    margin: 0;
+    padding: 40px;
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+    background-image: none;
+    position: relative;
+    overflow: visible;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #5D4037, #D4AF37, #8B4513);
+    z-index: 1;
+}
+
+h1 {
+    font-size: 2.8rem;
+    color: #5D4037;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid #D4AF37;
+    padding-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+}
+
+.names {
+    font-size: 2.5rem;
+    margin: 25px 0;
+    font-weight: bold;
+    color: #333;
+}
+
+.details {
+    font-size: 1.3rem;
+    margin: 20px 0;
+    line-height: 1.6;
+    color: #555;
+}
+
+button.rsvp-btn {
+    background: #5D4037;
+    border: none;
+    color: white;
+    padding: 15px 35px;
+    font-size: 1.3rem;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    border: 2px solid #D4AF37;
+    font-weight: 600;
+}
+
+button.rsvp-btn:hover {
+    background: #8B4513;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(93, 64, 55, 0.3);
+}
+
+/* Wedding Footer Styles */
+.footer {
+    margin-top: 60px;
+    font-size: 1rem;
+    color: #777;
+    width: 100%;
+}
+
+.wedding-footer {
+    background: linear-gradient(135deg, #F5E6D3 0%, #E8D0B3 50%, #D4AF37 100%);
+    border-top: 1px solid rgba(93, 64, 55, 0.3);
+    border-bottom: 1px solid rgba(93, 64, 55, 0.3);
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M20,20 Q40,5 60,20 T100,20" stroke="%235D4037" stroke-width="0.5" fill="none" opacity="0.1"/><path d="M10,40 Q30,25 50,40 T90,40" stroke="%235D4037" stroke-width="0.5" fill="none" opacity="0.1"/></svg>');
+    background-repeat: repeat;
+}
+
+.wedding-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #5D4037, #D4AF37, #8B4513, #5D4037);
+    z-index: 1;
+}
+
+/* Decorative floating hearts */
+.wedding-footer::after {
+    content: '❤️❤️❤️';
+    position: absolute;
+    bottom: 10px;
+    left: 5%;
+    font-size: 1.2rem;
+    opacity: 0.1;
+    animation: floatHearts 20s infinite linear;
+    z-index: 0;
+}
+
+@keyframes floatHearts {
+    0% {
+        transform: translateX(0) translateY(0);
+    }
+    25% {
+        transform: translateX(20px) translateY(-10px);
+    }
+    50% {
+        transform: translateX(40px) translateY(0);
+    }
+    75% {
+        transform: translateX(20px) translateY(10px);
+    }
+    100% {
+        transform: translateX(0) translateY(0);
+    }
+}
+
+/* Additional decorative elements */
+.decorative-heart {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.1;
+    z-index: 0;
+    animation: float 15s infinite ease-in-out;
+}
+
+.decorative-heart:nth-child(1) {
+    top: 15%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.decorative-heart:nth-child(2) {
+    top: 25%;
+    right: 10%;
+    animation-delay: 2s;
+}
+
+.decorative-heart:nth-child(3) {
+    bottom: 30%;
+    left: 15%;
+    animation-delay: 4s;
+}
+
+.decorative-heart:nth-child(4) {
+    bottom: 20%;
+    right: 5%;
+    animation-delay: 6s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+/* Floral pattern background */
+.floral-pattern {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M50,20 C60,10 80,10 90,20 C100,30 100,50 90,60 C80,70 60,70 50,60 C40,70 20,70 10,60 C0,50 0,30 10,20 C20,10 40,10 50,20 Z" fill="none" stroke="%23c94f7c" stroke-width="0.5" opacity="0.05"/></svg>');
+    background-repeat: repeat;
+    opacity: 0.3;
+    z-index: 0;
+}
+
+.footer-border {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 79, 124, 0.3), transparent);
+    margin: 0 auto 30px;
+    width: 80%;
+}
+
+.footer-border.bottom {
+    margin: 30px auto 0;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Marriage Date Section */
+.marriage-date-section {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(201, 79, 124, 0.1);
+    border: 1px solid rgba(201, 79, 124, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.marriage-date-section::before {
+    content: '❤️';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 1.5rem;
+    opacity: 0.3;
+}
+
+.marriage-date-section::after {
+    content: '💍';
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 1.5rem;
+    opacity: 0.3;
+}
+
+.date-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.marriage-date-title {
+    font-size: 2rem;
+    color: #5D4037;
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.3);
+}
+
+.marriage-date-display {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #333;
+    margin: 10px 0;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(45deg, #5D4037, #D4AF37, #8B4513);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.date-subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* Couple Information */
+.couple-info {
+    text-align: center;
+    padding: 20px;
+}
+
+.couple-names-footer {
+    font-size: 2.8rem;
+    color: #333;
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+.couple-tagline {
+    font-size: 1.2rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* Romantic Quote */
+.romantic-quote {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    border-left: 5px solid #D4AF37;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.quote-icon {
+    font-size: 4rem;
+    color: rgba(201, 79, 124, 0.2);
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    font-family: 'Georgia', serif;
+}
+
+.quote-text {
+    font-size: 1.8rem;
+    color: #444;
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 15px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.quote-author {
+    font-size: 1.1rem;
+    color: #777;
+    font-weight: 500;
+}
+
+/* Filipino Cultural Elements */
+.cultural-section {
+    background: linear-gradient(135deg, rgba(206, 17, 38, 0.1), rgba(0, 56, 168, 0.1), rgba(212, 175, 55, 0.1));
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid rgba(93, 64, 55, 0.3);
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><path d="M30,5 Q45,10 55,30 T30,55 Q15,50 5,30 T30,5" fill="none" stroke="%235D4037" stroke-width="0.3" opacity="0.2"/></svg>');
+    background-repeat: repeat;
+}
+
+.cultural-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.cultural-title {
+    font-size: 1.8rem;
+    color: #5D4037;
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.3);
+}
+
+.cultural-text {
+    font-size: 1.2rem;
+    color: #444;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.cultural-tag {
+    display: inline-block;
+    background: linear-gradient(45deg, #5D4037, #8B4513);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: 1px solid #D4AF37;
+}
+
+/* Footer Links */
+.footer-links {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+}
+
+.contact-info, .social-links {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-info h4, .social-links h4 {
+    font-size: 1.5rem;
+    color: #5D4037;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+    border-bottom: 2px solid #D4AF37;
+    padding-bottom: 8px;
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #5D4037, #8B4513);
+    color: white;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(201, 79, 124, 0.3);
+}
+
+.social-icon:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(201, 79, 124, 0.4);
+    background: linear-gradient(135deg, #8B4513, #5D4037);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    text-align: center;
+    padding: 30px 20px 10px;
+    border-top: 1px solid rgba(201, 79, 124, 0.2);
+    margin-top: 20px;
+}
+
+.copyright {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.credits {
+    font-size: 1.1rem;
+    color: #5D4037;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.footer-note {
+    font-size: 1.2rem;
+    color: #444;
+    font-style: italic;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    display: inline-block;
+}
+
+/* Floating Audio Player Styles */
+.floating-audio-player {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.floating-audio-player audio {
+    display: none;
+}
+
+.floating-audio-btn {
+    background: linear-gradient(135deg, #5D4037, #8B4513);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+    box-shadow: 0 8px 25px rgba(93, 64, 55, 0.3);
+    font-weight: 600;
+    font-size: 1rem;
+    min-width: 60px;
+    min-height: 60px;
+    justify-content: center;
+}
+
+.floating-audio-btn:hover {
+    background: linear-gradient(135deg, #8B4513, #5D4037);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(93, 64, 55, 0.4);
+}
+
+.floating-audio-btn:active {
+    transform: translateY(-1px);
+}
+
+.floating-audio-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+.floating-audio-btn .pause-icon {
+    display: none;
+}
+
+.floating-audio-btn.playing .play-icon {
+    display: none;
+}
+
+.floating-audio-btn.playing .pause-icon {
+    display: block;
+}
+
+.floating-audio-btn .song-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.volume-control {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 8px 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.floating-audio-player:hover .volume-control {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.volume-slider {
+    width: 120px;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: rgba(93, 64, 55, 0.2);
+    border-radius: 3px;
+    outline: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #5D4037;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #5D4037;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .wedding-title {
+        font-size: 2.5rem;
+    }
+    
+    .couple-names {
+        font-size: 3.2rem;
+    }
+    
+    .wedding-date {
+        font-size: 1.4rem;
+    }
+    
+    .open-invitation-btn {
+        padding: 1rem 2.5rem;
+        font-size: 1.2rem;
+    }
+    
+    .container {
+        margin: 20px auto;
+        padding: 25px;
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    .names {
+        font-size: 2rem;
+    }
+    
+    /* Floating audio player responsive adjustments */
+    .floating-audio-player {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .floating-audio-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        min-width: 50px;
+        min-height: 50px;
+    }
+    
+    .floating-audio-btn .song-title {
+        font-size: 0.9rem;
+    }
+    
+    .volume-control {
+        padding: 6px 12px;
+    }
+    
+    .volume-slider {
+        width: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .wedding-title {
+        font-size: 2rem;
+    }
+    
+    .couple-names {
+        font-size: 2.5rem;
+    }
+    
+    .wedding-date {
+        font-size: 1.2rem;
+    }
+    
+    .open-invitation-btn {
+        padding: 0.9rem 2rem;
+        font-size: 1.1rem;
+    }
+    
+    .landing-content {
+        padding: 1rem;
+    }
+    
+    /* Audio player mobile adjustments */
+    .audio-player-container {
+        padding: 16px;
+        margin-bottom: 20px;
+    }
+    
+    .audio-player-title {
+        font-size: 1.4rem;
+    }
+    
+    .song-title {
+        font-size: 1.1rem;
+    }
+    
+    .song-artist {
+        font-size: 0.9rem;
+    }
+    
+    .audio-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    
+    .control-btn {
+        width: 48px;
+        height: 48px;
+        align-self: center;
+    }
+    
+    .progress-container {
+        min-width: 100%;
+    }
+    
+    .volume-controls {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .volume-slider-container {
+        width: 120px;
+    }
+    
+    .audio-status {
+        font-size: 0.85rem;
+        padding: 8px;
+    }
+    
+    /* Ensure touch-friendly targets */
+    .control-btn {
+        min-width: 48px;
+        min-height: 48px;
+    }
+    
+    .progress-bar {
+        height: 10px; /* Thicker for touch */
+    }
+    
+    .volume-slider::-webkit-slider-thumb {
+        width: 22px;
+        height: 22px;
+    }
+    
+    .volume-slider::-moz-range-thumb {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+/* Hero Banner Carousel Styles */
+.hero-banner {
+    margin: -40px -40px 40px -40px;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: none;
+    position: relative;
+    border: none;
+    background: none;
+    width: calc(100% + 80px);
+    height: 100vh;
+}
+
+.hero-banner::before,
+.hero-banner::after {
+    display: none;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.8s ease;
+}
+
+.carousel-slide.active .slide-image {
+    transform: scale(1.05);
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.5));
+    z-index: 1;
+}
+
+.slide-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    padding: 40px;
+    max-width: 800px;
+    animation: fadeInUp 0.8s ease 0.3s both;
+}
+
+.couple-names-hero {
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.7);
+    letter-spacing: 1px;
+}
+
+.wedding-date-hero {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.6);
+    letter-spacing: 2px;
+}
+
+.wedding-location {
+    font-size: 1.5rem;
+    font-weight: 300;
+    opacity: 0.9;
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Carousel Navigation Buttons */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-btn:hover {
+    background: white;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.carousel-btn svg {
+    width: 28px;
+    height: 28px;
+    fill: #5D4037;
+}
+
+.carousel-btn-prev {
+    left: 30px;
+}
+
+.carousel-btn-next {
+    right: 30px;
+}
+
+/* Carousel Dot Indicators */
+.carousel-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    z-index: 10;
+}
+
+.carousel-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+
+.carousel-dot:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(1.2);
+}
+
+.carousel-dot.active {
+    background: white;
+    transform: scale(1.2);
+}
+
+/* Autoplay Controls */
+.carousel-autoplay {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 8px 16px;
+    border-radius: 30px;
+    backdrop-filter: blur(5px);
+}
+
+.autoplay-btn {
+    background: transparent;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.autoplay-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.autoplay-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: white;
+}
+
+.autoplay-btn .play-icon {
+    display: none;
+}
+
+.autoplay-btn.paused .pause-icon {
+    display: none;
+}
+
+.autoplay-btn.paused .play-icon {
+    display: block;
+}
+
+.autoplay-label {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Responsive Design for Carousel */
+@media (max-width: 1024px) {
+    .carousel-container {
+        height: 500px;
+    }
+    
+    .couple-names-hero {
+        font-size: 3.5rem;
+    }
+    
+    .wedding-date-hero {
+        font-size: 2rem;
+    }
+    
+    .wedding-location {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-container {
+        height: 400px;
+    }
+    
+    .couple-names-hero {
+        font-size: 2.8rem;
+    }
+    
+    .wedding-date-hero {
+        font-size: 1.6rem;
+    }
+    
+    .wedding-location {
+        font-size: 1.1rem;
+    }
+    
+    .carousel-btn {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .carousel-btn svg {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .carousel-btn-prev {
+        left: 15px;
+    }
+    
+    .carousel-btn-next {
+        right: 15px;
+    }
+    
+    .carousel-dots {
+        bottom: 20px;
+    }
+    
+    .carousel-autoplay {
+        bottom: 20px;
+        right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-container {
+        height: 350px;
+    }
+    
+    .couple-names-hero {
+        font-size: 2.2rem;
+    }
+    
+    .wedding-date-hero {
+        font-size: 1.3rem;
+    }
+    
+    .wedding-location {
+        font-size: 1rem;
+    }
+    
+    .slide-content {
+        padding: 20px;
+    }
+    
+    .carousel-btn {
+        width: 44px;
+        height: 44px;
+    }
+    
+    .carousel-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .carousel-dot {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+/* Touch swipe support */
+.carousel-track {
+    touch-action: pan-y;
+}
+
+/* Keyboard navigation focus styles */
+.carousel-btn:focus,
+.carousel-dot:focus,
+.autoplay-btn:focus {
+    outline: 2px solid #4b2e2e;
+    outline-offset: 2px;
+}
+
+/* Countdown Section Styles */
+.countdown-section {
+    background: linear-gradient(135deg, #F5E6D3, #E8D0B3);
+    padding: 40px;
+    margin: 40px 0;
+    box-shadow: 0 15px 35px rgba(93, 64, 55, 0.15);
+    position: relative;
+    overflow: hidden;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><path d="M0,40 Q20,20 40,40 T80,40" stroke="%235D4037" stroke-width="0.5" fill="none" opacity="0.1"/><path d="M40,0 Q60,20 40,40 T40,80" stroke="%235D4037" stroke-width="0.5" fill="none" opacity="0.1"/><circle cx="40" cy="40" r="15" fill="none" stroke="%23D4AF37" stroke-width="0.3" opacity="0.2"/></svg>');
+    background-repeat: repeat;
+}
+
+
+
+.countdown-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.save-the-date {
+    font-size: 2.8rem;
+    color: #5D4037;
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.wedding-date-display {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.countdown-subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    font-style: italic;
+}
+
+.countdown-content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.couple-images {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.couple-verse-flex {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.couple-verse-flex .image-container {
+    flex: 1;
+    min-width: 450px;
+    max-width: 500px;
+    text-align: center;
+}
+
+.couple-verse-flex .verse-container {
+    flex: 2;
+    min-width: 300px;
+    max-width: 500px;
+}
+
+.image-container {
+    flex: 1;
+    min-width: 450px;
+    max-width: 500px;
+    text-align: center;
+}
+
+.couple-img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.couple-img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.image-label {
+    margin-top: 15px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #5D4037;
+}
+
+.verse-container {
+    background: none;
+    border-radius: 0;
+    padding: 20px;
+    text-align: center;
+    box-shadow: none;
+    border-left: none;
+}
+
+.verse-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.favorite-verse {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: #444;
+    font-style: italic;
+    margin: 0 0 15px 0;
+    quotes: "“" "”" "‘" "’";
+}
+
+.favorite-verse::before {
+    content: open-quote;
+    font-size: 2rem;
+    color: #5D4037;
+    line-height: 0;
+    vertical-align: -0.4em;
+}
+
+.favorite-verse::after {
+    content: close-quote;
+    font-size: 2rem;
+    color: #4b2e2e;
+    line-height: 0;
+    vertical-align: -0.4em;
+}
+
+.verse-reference {
+    font-size: 1.1rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.countdown-timer-container {
+    background: linear-gradient(135deg, #5D4037, #D4AF37, #8B4513);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 30px rgba(201, 79, 124, 0.3);
+}
+
+.timer-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+}
+
+.time-value {
+    font-size: 3.5rem;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 10px 15px;
+    min-width: 100px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.time-value.tick {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.time-label {
+    font-size: 1.1rem;
+    margin-top: 8px;
+    font-weight: 500;
+    opacity: 0.9;
+    letter-spacing: 1px;
+}
+
+.time-separator {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 5px;
+    opacity: 0.8;
+}
+
+.timer-message {
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-top: 10px;
+    opacity: 0.95;
+}
+
+.timezone-info {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* Countdown Animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.countdown-section {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.couple-img {
+    animation: float 6s ease-in-out infinite;
+}
+
+.image-container:nth-child(2) .couple-img {
+    animation-delay: 0.5s;
+}
+
+.time-value {
+    animation: pulse 1s ease;
+}
+
+.time-value.tick {
+    animation: pulse 0.3s ease;
+}
+
+.verse-container {
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.countdown-timer-container {
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+/* Hover effects */
+.image-container:hover .couple-img {
+    animation: float 3s ease-in-out infinite;
+    transform: translateY(-5px);
+}
+
+.time-unit:hover .time-value {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.05);
+}
+
+/* Responsive Design for Countdown Section */
+@media (max-width: 1024px) {
+    .countdown-section {
+        padding: 30px;
+    }
+    
+    .save-the-date {
+        font-size: 2.4rem;
+    }
+    
+    .wedding-date-display {
+        font-size: 1.6rem;
+    }
+    
+    .time-value {
+        font-size: 3rem;
+        min-width: 85px;
+    }
+}
+
+@media (max-width: 768px) {
+    .countdown-section {
+        padding: 25px;
+        margin: 30px 0;
+    }
+    
+    .save-the-date {
+        font-size: 2rem;
+    }
+    
+    .wedding-date-display {
+        font-size: 1.4rem;
+    }
+    
+    .countdown-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .couple-images {
+        gap: 20px;
+    }
+    
+    .image-container {
+        min-width: 200px;
+    }
+    
+    .couple-img {
+        height: 250px;
+    }
+    
+    .image-label {
+        font-size: 1.2rem;
+    }
+    
+    .verse-container {
+        padding: 20px;
+    }
+    
+    .favorite-verse {
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+    
+    .timer-display {
+        gap: 10px;
+    }
+    
+    .time-unit {
+        min-width: 70px;
+    }
+    
+    .time-value {
+        font-size: 2.5rem;
+        min-width: 75px;
+        padding: 8px 12px;
+    }
+    
+    .time-label {
+        font-size: 1rem;
+    }
+    
+    .time-separator {
+        font-size: 2rem;
+    }
+    
+    .timer-message {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .countdown-section {
+        padding: 20px;
+        margin: 20px 0;
+    }
+    
+    .save-the-date {
+        font-size: 1.8rem;
+    }
+    
+    .wedding-date-display {
+        font-size: 1.2rem;
+    }
+    
+    .countdown-subtitle {
+        font-size: 1rem;
+    }
+    
+    .couple-images {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .image-container {
+        max-width: 100%;
+    }
+    
+    .couple-img {
+        height: 220px;
+    }
+    
+    .favorite-verse {
+        font-size: 1rem;
+    }
+    
+    .verse-icon {
+        font-size: 2rem;
+    }
+    
+    .timer-display {
+        gap: 5px;
+    }
+    
+    .time-unit {
+        min-width: 60px;
+    }
+    
+    .time-value {
+        font-size: 2rem;
+        min-width: 65px;
+        padding: 6px 10px;
+    }
+    
+    .time-label {
+        font-size: 0.9rem;
+    }
+    
+    .time-separator {
+        font-size: 1.5rem;
+        margin: 0 2px;
+    }
+    
+    .timer-message {
+        font-size: 1.1rem;
+    }
+    
+    .timezone-info {
+        font-size: 0.8rem;
+    }
+}
+
+/* Wedding Invite Section with Video Background */
+.wedding-invite-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    margin: 40px 0;
+    box-shadow: 0 20px 40px rgba(93, 64, 55, 0.3);
+}
+
+
+
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
+    z-index: 2;
+}
+
+.invite-content {
+    position: relative;
+    z-index: 3;
+    padding: 60px 40px;
+    color: white;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.invite-title {
+    font-size: 3.5rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+    letter-spacing: 1px;
+}
+
+.invite-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 50px;
+    opacity: 0.9;
+    font-weight: 300;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.entourage-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.entourage-image-container {
+    flex: 1;
+    min-width: 500px;
+    max-width: 1000px;
+    overflow: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.entourage-image-container:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.entourage-image {
+    position: relative;
+    width: 100%;
+    height: 900px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.entourage-image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.3));
+    z-index: 1;
+}
+
+.entourage-image-content {
+    position: relative;
+    z-index: 2;
+    padding: 30px;
+    text-align: center;
+    width: 100%;
+}
+
+.entourage-image-title {
+    font-size: 2.2rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.entourage-image-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-style: italic;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.fallback-image {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Responsive Design for Wedding Invite Section */
+@media (max-width: 1024px) {
+    .invite-title {
+        font-size: 3rem;
+    }
+    
+    .invite-subtitle {
+        font-size: 1.3rem;
+    }
+    
+    .brochure-container {
+        gap: 30px;
+    }
+    
+    .brochure-card {
+        min-width: 280px;
+    }
+}
+
+@media (max-width: 768px) {
+    .wedding-invite-section {
+        margin: 30px 0;
+        border-radius: 15px;
+    }
+    
+    .invite-title {
+        font-size: 2.5rem;
+    }
+    
+    .invite-subtitle {
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+    }
+    
+    .entourage-gallery {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+    
+    .entourage-image-container {
+        max-width: 100%;
+    }
+    
+    .entourage-image {
+        height: 350px;
+    }
+    
+    .entourage-image-title {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .wedding-invite-section {
+        margin: 20px 0;
+        border-radius: 10px;
+    }
+    
+    .invite-content {
+        padding: 40px 20px;
+    }
+    
+    .invite-title {
+        font-size: 2rem;
+    }
+    
+    .invite-subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+    }
+    
+    .entourage-image {
+        height: 300px;
+    }
+    
+    .entourage-image-title {
+        font-size: 1.6rem;
+    }
+    
+    .entourage-image-subtitle {
+        font-size: 1rem;
+    }
+}
+
+/* Animation for brochure cards */
+@keyframes floatUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.brochure-card {
+    animation: floatUp 0.8s ease-out;
+}
+
+.brochure-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+/* Prenup Photos Section Styles */
+.prenup-section {
+    background: linear-gradient(135deg, #F5E6D3, #E8D0B3);
+    padding: 50px 30px;
+    margin: 60px 0;
+    box-shadow: 0 20px 40px rgba(93, 64, 55, 0.15);
+    animation: fadeInUp 0.8s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 3.2rem;
+    color: #5D4037;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.section-subtitle {
+    font-size: 1.3rem;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.prenup-carousel-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.main-carousel {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    margin-bottom: 30px;
+}
+
+.carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.8s ease;
+}
+
+.carousel-slide.active .slide-image {
+    transform: scale(1.05);
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
+    z-index: 1;
+}
+
+.slide-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    padding: 40px;
+    max-width: 800px;
+    animation: fadeInUp 0.8s ease 0.3s both;
+}
+
+.carousel-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-nav-btn:hover {
+    background: white;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-nav-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.carousel-nav-btn svg {
+    width: 28px;
+    height: 28px;
+    fill: #4b2e2e;
+}
+
+.prev-btn {
+    left: 30px;
+}
+
+.next-btn {
+    right: 30px;
+}
+
+.carousel-dots {
+    position: absolute;
+    bottom: 25px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    z-index: 10;
+}
+
+.carousel-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+
+.carousel-dot:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(1.2);
+}
+
+.carousel-dot.active {
+    background: white;
+    transform: scale(1.2);
+}
+
+.carousel-controls {
+    position: absolute;
+    bottom: 25px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 8px 16px;
+    border-radius: 30px;
+    backdrop-filter: blur(5px);
+}
+
+.autoplay-toggle {
+    background: transparent;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.autoplay-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.autoplay-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: white;
+}
+
+.autoplay-toggle .play-icon {
+    display: none;
+}
+
+.autoplay-toggle.paused .pause-icon {
+    display: none;
+}
+
+.autoplay-toggle.paused .play-icon {
+    display: block;
+}
+
+.autoplay-label {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.thumbnail-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.thumbnail-item {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 1;
+    transition: all 0.3s ease;
+}
+
+.thumbnail-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.thumbnail-item.active {
+    border: 3px solid #4b2e2e;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(201, 79, 124, 0.3);
+}
+
+.thumbnail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.thumbnail-item:hover .thumbnail-image {
+    transform: scale(1.1);
+}
+
+.photo-counter {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #4b2e2e;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.current-photo {
+    font-size: 2rem;
+}
+
+.photo-caption {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #555;
+    font-style: italic;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Lightbox Modal */
+.lightbox-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.lightbox-modal.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    background: #111;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 2.5rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.lightbox-image-container {
+    max-width: 100%;
+    max-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.lightbox-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.lightbox-caption {
+    padding: 20px;
+    color: white;
+    text-align: center;
+    font-size: 1.2rem;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    padding: 0 20px;
+    pointer-events: none;
+}
+
+.lightbox-prev,
+.lightbox-next {
+    pointer-events: auto;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 2.5rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Enhanced Prenup Carousel Styles */
+.carousel-nav-btn-minimal {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+}
+
+.main-carousel:hover .carousel-nav-btn-minimal {
+    opacity: 1;
+}
+
+.carousel-nav-btn-minimal:hover {
+    background: white;
+    transform: translateY(-50%) scale(1.15);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+}
+
+.carousel-nav-btn-minimal:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.carousel-nav-btn-minimal svg {
+    width: 26px;
+    height: 26px;
+    fill: #4b2e2e;
+}
+
+.prev-btn-minimal {
+    left: 20px;
+}
+
+.next-btn-minimal {
+    right: 20px;
+}
+
+.carousel-dots-minimal {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.carousel-dot-minimal {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.carousel-dot-minimal:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(1.3);
+}
+
+.carousel-dot-minimal.active {
+    background: white;
+    transform: scale(1.3);
+    width: 30px;
+    border-radius: 10px;
+}
+
+.slide-number {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    z-index: 5;
+    backdrop-filter: blur(5px);
+}
+
+.carousel-progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    z-index: 9;
+}
+
+.carousel-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4b2e2e, #D4AF37);
+    width: 12.5%;
+    transition: width 0.3s ease;
+}
+
+.carousel-autoplay-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 8px 16px;
+    border-radius: 30px;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+.autoplay-toggle-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.autoplay-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.autoplay-toggle-btn.paused .pause-icon {
+    display: none;
+}
+
+.autoplay-toggle-btn.paused .play-icon {
+    display: block !important;
+}
+
+.autoplay-label {
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.fullscreen-btn {
+    position: absolute;
+    top: 20px;
+    right: 140px;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.fullscreen-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
+}
+
+.thumbnail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+    margin-bottom: 25px;
+}
+
+.thumbnail-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 1;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 3px solid transparent;
+}
+
+.thumbnail-item:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.thumbnail-item.active {
+    border-color: #4b2e2e;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(201, 79, 124, 0.4);
+}
+
+.thumbnail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.thumbnail-item:hover .thumbnail-image {
+    transform: scale(1.15);
+}
+
+.thumbnail-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5));
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.thumbnail-item:hover .thumbnail-overlay {
+    opacity: 1;
+}
+
+.thumbnail-number {
+    color: white;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.photo-info-minimal {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.photo-counter-minimal {
+    font-size: 1.8rem;
+    color: #4b2e2e;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.current-photo-minimal {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.total-photos-minimal {
+    color: #666;
+    font-size: 1.5rem;
+}
+
+.photo-caption-minimal {
+    font-size: 1.2rem;
+    color: #555;
+    font-style: italic;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Enhanced Lightbox Styles */
+.lightbox-loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.loader-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.lightbox-info {
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    text-align: center;
+}
+
+.lightbox-counter {
+    color: #4b2e2e;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.lightbox-caption {
+    color: white;
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* Responsive Styles for Enhanced Carousel */
+@media (max-width: 1024px) {
+    .thumbnail-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+    
+    .carousel-nav-btn-minimal {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .carousel-nav-btn-minimal svg {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-carousel {
+        height: 400px;
+    }
+    
+    .thumbnail-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+    
+    .carousel-nav-btn-minimal {
+        width: 45px;
+        height: 45px;
+        opacity: 1;
+    }
+    
+    .carousel-nav-btn-minimal svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .prev-btn-minimal {
+        left: 10px;
+    }
+    
+    .next-btn-minimal {
+        right: 10px;
+    }
+    
+    .carousel-dots-minimal {
+        padding: 8px 15px;
+        gap: 8px;
+    }
+    
+    .carousel-dot-minimal {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .carousel-dot-minimal.active {
+        width: 24px;
+    }
+    
+    .slide-number {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+    
+    .carousel-autoplay-controls {
+        padding: 6px 12px;
+    }
+    
+    .fullscreen-btn {
+        width: 36px;
+        height: 36px;
+        right: 120px;
+    }
+    
+    .photo-counter-minimal {
+        font-size: 1.5rem;
+    }
+    
+    .current-photo-minimal {
+        font-size: 2rem;
+    }
+    
+    .photo-caption-minimal {
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-carousel {
+        height: 350px;
+    }
+    
+    .thumbnail-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+    
+    .carousel-nav-btn-minimal {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .carousel-nav-btn-minimal svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .carousel-dots-minimal {
+        bottom: 15px;
+        padding: 6px 12px;
+        gap: 6px;
+    }
+    
+    .carousel-dot-minimal {
+        width: 7px;
+        height: 7px;
+    }
+    
+    .carousel-dot-minimal.active {
+        width: 20px;
+    }
+    
+    .slide-number {
+        font-size: 0.75rem;
+        padding: 5px 10px;
+        top: 15px;
+        left: 15px;
+    }
+    
+    .carousel-autoplay-controls {
+        top: 15px;
+        right: 15px;
+        padding: 5px 10px;
+    }
+    
+    .autoplay-toggle-btn {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .autoplay-label {
+        font-size: 0.75rem;
+    }
+    
+    .fullscreen-btn {
+        display: none;
+    }
+    
+    .photo-info-minimal {
+        padding: 15px;
+    }
+    
+    .photo-counter-minimal {
+        font-size: 1.3rem;
+    }
+    
+    .current-photo-minimal {
+        font-size: 1.8rem;
+    }
+    
+    .photo-caption-minimal {
+        font-size: 0.95rem;
+    }
+}
+
+/* Keyboard Focus Styles */
+.carousel-nav-btn-minimal:focus,
+.carousel-dot-minimal:focus,
+.autoplay-toggle-btn:focus,
+.fullscreen-btn:focus,
+.thumbnail-item:focus {
+    outline: 3px solid #4b2e2e;
+    outline-offset: 3px;
+}
+
+/* Touch Swipe Indicator */
+.main-carousel.swiping {
+    cursor: grabbing;
+}
+
+.main-carousel.swiping .carousel-track {
+    transition: none;
+}
+
+/* Wedding Locations Section Styles */
+.locations-section {
+    background: linear-gradient(135deg, #fff9fb, #fff0f5);
+    padding: 60px 30px;
+    margin: 60px 0;
+    box-shadow: 0 20px 40px rgba(201, 79, 124, 0.15);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.locations-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.location-card {
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.location-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(201, 79, 124, 0.2);
+}
+
+.location-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.location-content {
+    padding: 30px;
+}
+
+.location-title {
+    font-size: 2.2rem;
+    color: #4b2e2e;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.location-type {
+    display: inline-block;
+    background: rgba(201, 79, 124, 0.1);
+    color: #4b2e2e;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.location-details {
+    margin-bottom: 25px;
+}
+
+.location-detail {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.location-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    color: #4b2e2e;
+    fill: currentColor;
+}
+
+.location-address {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    padding-left: 32px;
+}
+
+.google-maps-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4b2e2e, #e67ba3);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+    box-shadow: 0 6px 20px rgba(201, 79, 124, 0.3);
+}
+
+.google-maps-btn:hover {
+    background: linear-gradient(135deg, #a73d66, #4b2e2e);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(201, 79, 124, 0.4);
+}
+
+.google-maps-btn:active {
+    transform: translateY(-1px);
+}
+
+.google-maps-btn svg {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    fill: currentColor;
+}
+
+/* Gift Registry & QR Code Section Styles */
+.gift-section {
+    background: linear-gradient(135deg, #fff9fb, #fff0f5);
+    padding: 60px 30px;
+    margin: 60px;
+    box-shadow: 0 20px 40px rgba(201, 79, 124, 0.15);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.gift-section .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.gift-section .section-title {
+    font-size: 3rem;
+    color: #4b2e2e;
+    margin-bottom: 15px;
+    font-family: 'Playfair Display', serif;
+    position: relative;
+    display: inline-block;
+}
+
+
+.gift-section .section-subtitle {
+    font-size: 1.3rem;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.gift-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.gift-card {
+    flex: 1;
+    min-width: 300px;
+    max-width: 350px;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    border-top: 5px solid transparent;
+}
+
+.gift-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.gift-card.cash-gift {
+    border-top-color: #4CAF50; /* Green for cash */
+}
+
+.gift-card.wedding-registry {
+    border-top-color: #2196F3; /* Blue for registry */
+}
+
+.gift-card.bank-transfer {
+    border-top-color: #FF9800; /* Orange for bank */
+}
+
+.filipino-element {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.8rem;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+.gift-header {
+    padding: 25px 25px 15px;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.gift-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #4b2e2e, #e67ba3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 2rem;
+    color: white;
+}
+
+.gift-title {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.gift-subtitle {
+    font-size: 1rem;
+    color: #4b2e2e;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.gift-content {
+    padding: 0 25px 25px;
+}
+
+.qr-code-container {
+    position: relative;
+    margin: 20px auto;
+    width: 250px;
+    height: 250px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    background: white;
+}
+
+.qr-code {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.qr-code-container:hover .qr-code {
+    transform: scale(1.05);
+}
+
+.qr-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.qr-code-container:hover .qr-overlay {
+    opacity: 1;
+}
+
+.download-btn {
+    background: white;
+    color: #4b2e2e;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.download-btn:hover {
+    background: #4b2e2e;
+    color: white;
+    transform: scale(1.05);
+}
+
+.gift-description {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.gift-details {
+    background: #f9f9f9;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+.gift-details h4 {
+    font-size: 1.1rem;
+    color: #4b2e2e;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.gift-details ul {
+    list-style: none;
+    padding: 0;
+}
+
+.gift-details li {
+    font-size: 0.95rem;
+    color: #666;
+    padding: 5px 0;
+    padding-left: 20px;
+    position: relative;
+}
+
+.gift-details li::before {
+    content: '•';
+    color: #4b2e2e;
+    font-size: 1.2rem;
+    position: absolute;
+    left: 0;
+    top: 3px;
+}
+
+.alternative-instructions {
+    background: #fff8e1;
+    border-left: 4px solid #FF9800;
+    padding: 12px 15px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+    color: #5d4037;
+    margin-top: 20px;
+}
+
+.gift-note {
+    text-align: center;
+    padding: 20px;
+    background: rgba(201, 79, 124, 0.05);
+    border-radius: 12px;
+    margin-top: 30px;
+    font-size: 1.1rem;
+    color: #4b2e2e;
+    font-style: italic;
+}
+
+.gift-note em {
+    font-weight: 600;
+}
+
+/* Enhanced Wedding Attire & Color Theme Section Styles */
+.attire-theme-section {
+    background: linear-gradient(135deg, #fff9fb, #fff0f5);
+    border-radius: 20px;
+    padding: 60px 30px;
+    margin: 60px 0;
+    box-shadow: 0 20px 40px rgba(201, 79, 124, 0.15);
+    border: 1px solid rgba(201, 79, 124, 0.1);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.attire-theme-section .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.attire-theme-section .section-title {
+    font-size: 3.2rem;
+    color: #4b2e2e;
+    margin-bottom: 15px;
+    font-family: 'Playfair Display', serif;
+    position: relative;
+    display: inline-block;
+}
+
+.attire-theme-section .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 4px;
+    background: linear-gradient(90deg, #4b2e2e, #e67ba3, #D4AF37);
+    border-radius: 2px;
+}
+
+.attire-theme-section .section-subtitle {
+    font-size: 1.3rem;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Color Palette Styles */
+.color-palette-container {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.color-palette-title {
+    font-size: 1.8rem;
+    color: #5D4037;
+    margin-bottom: 25px;
+    font-family: 'Playfair Display', serif;
+}
+
+.color-palette {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.color-swatch {
+    width: 100px;
+    height: 100px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.color-swatch:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.color-swatch::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.color-swatch:hover::after {
+    opacity: 1;
+}
+
+.color-name {
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    margin-bottom: 5px;
+}
+
+.color-hex {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.8rem;
+    font-family: monospace;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.color-palette-note {
+    color: #666;
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+/* Dress Code Guidelines */
+.dress-code-guidelines {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.dress-code-title {
+    font-size: 1.8rem;
+    color: #5D4037;
+    margin-bottom: 25px;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+}
+
+.dress-code-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.dress-code-item {
+    text-align: center;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.dress-code-item:hover {
+    background: #f0f0f0;
+    transform: translateY(-3px);
+}
+
+.dress-code-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.dress-code-item h4 {
+    color: #5D4037;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.dress-code-item p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Attire Cards Container */
+.attire-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.attire-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.attire-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.role-icon {
+    font-size: 2.5rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 50%;
+}
+
+.role-info {
+    flex: 1;
+}
+
+.role-title {
+    font-size: 1.5rem;
+    color: #5D4037;
+    margin-bottom: 5px;
+    font-family: 'Playfair Display', serif;
+}
+
+.role-subtitle {
+    color: #4b2e2e;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.color-indicator {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.role-description {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.color-suggestions {
+    margin-bottom: 25px;
+}
+
+.color-suggestions h4 {
+    color: #5D4037;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.color-chips {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.color-chip {
+    padding: 8px 15px;
+    border-radius: 20px;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.outfit-samples {
+    margin-bottom: 25px;
+}
+
+.outfit-samples h4 {
+    color: #5D4037;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.outfit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.outfit-sample {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.outfit-sample:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.outfit-image {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    display: block;
+}
+
+.outfit-info {
+    padding: 10px;
+    background: #f9f9f9;
+}
+
+.outfit-type {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #5D4037;
+    margin-bottom: 3px;
+}
+
+.outfit-desc {
+    display: block;
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.attire-details h4 {
+    color: #5D4037;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.attire-details ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.attire-details li {
+    color: #666;
+    padding: 8px 0;
+    padding-left: 25px;
+    position: relative;
+    font-size: 0.95rem;
+}
+
+.attire-details li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #4b2e2e;
+    font-weight: bold;
+}
+
+/* Additional Tips */
+.additional-tips {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.tips-title {
+    font-size: 1.8rem;
+    color: #5D4037;
+    margin-bottom: 25px;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.tip-item {
+    text-align: center;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.tip-item:hover {
+    background: #f0f0f0;
+    transform: translateY(-3px);
+}
+
+.tip-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.tip-item h4 {
+    color: #5D4037;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.tip-item p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.clothes-theme-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+}
+
+.clothes-theme-card.parents .clothes-theme-icon {
+    background: linear-gradient(135deg, #D4AF37, #FFD700);
+}
+
+.clothes-theme-card.godmothers .clothes-theme-icon {
+    background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+}
+
+.clothes-theme-card.godfathers .clothes-theme-icon {
+    background: linear-gradient(135deg, #87CEEB, #4682B4);
+}
+
+.clothes-theme-card.visitors .clothes-theme-icon {
+    background: linear-gradient(135deg, #98FB98, #32CD32);
+}
+
+.clothes-theme-title {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.clothes-theme-subtitle {
+    font-size: 1rem;
+    color: #4b2e2e;
+    font-weight: 500;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.attire-images {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 0 15px;
+    flex-wrap: wrap;
+}
+
+.attire-image-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100px;
+}
+
+.attire-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 3px solid white;
+}
+
+.attire-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.image-label {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #666;
+    text-align: center;
+    font-weight: 500;
+}
+
+.clothes-theme-card.parents .attire-image {
+    border-color: #D4AF37;
+}
+
+.clothes-theme-card.godmothers .attire-image {
+    border-color: #FFB6C1;
+}
+
+.clothes-theme-card.godfathers .attire-image {
+    border-color: #87CEEB;
+}
+
+.clothes-theme-card.visitors .attire-image {
+    border-color: #98FB98;
+}
+
+.clothes-theme-content {
+    padding: 0 25px 25px;
+}
+
+.clothes-theme-description {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.clothes-theme-details {
+    background: #f9f9f9;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.clothes-theme-details h4 {
+    font-size: 1.1rem;
+    color: #4b2e2e;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.clothes-theme-details ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.clothes-theme-details li {
+    font-size: 0.95rem;
+    color: #666;
+    padding: 5px 0;
+    padding-left: 20px;
+    position: relative;
+}
+
+.clothes-theme-details li::before {
+    content: '•';
+    color: #4b2e2e;
+    position: absolute;
+    left: 0;
+}
+
+.filipino-element {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5rem;
+    opacity: 0.7;
+}
+
+.attire-section{
+    background:#f6f1e7;
+    padding:80px 20px;
+    text-align:center;
+    font-family:Georgia, serif;
+}
+
+.attire-title{
+    font-size:48px;
+    color:#4b2e2e;
+    margin-bottom:50px;
+}
+
+.attire-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:80px;
+    margin-bottom:70px;
+    flex-wrap:wrap;
+}
+
+.attire-images img{
+    width:300px;
+    margin:0 10px;
+}
+
+.attire-info{
+    max-width:450px;
+    font-size:16px;
+    color:#4a3a2c;
+}
+
+.attire-info h3{
+    margin-bottom:10px;
+}
+
+.color-palette{
+    margin-top:20px;
+}
+
+.color{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    display:inline-block;
+    margin:10px;
+}
+
+.sage{
+    background:#9cab8f;
+}
+
+.beige{
+    background:#dcc5a5;
+}
+
+.brown{
+    background:#a65a12;
+}
+
+.cream{
+    background:#eee5d9;
+}
+
+/* Responsive Design for Prenup Section */
+@media (max-width: 1024px) {
+    .section-title {
+        font-size: 2.8rem;
+    }
+    
+    .main-carousel {
+        height: 450px;
+    }
+    
+    .thumbnail-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .prenup-section {
+        padding: 40px 20px;
+        margin: 40px 0;
+    }
+    
+    .section-title {
+        font-size: 2.4rem;
+    }
+    
+    .section-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .main-carousel {
+        height: 400px;
+    }
+    
+    .carousel-nav-btn {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .carousel-nav-btn svg {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .prev-btn {
+        left: 15px;
+    }
+    
+    .next-btn {
+        right: 15px;
+    }
+    
+    .thumbnail-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .photo-caption {
+        font-size: 1.1rem;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .main-carousel {
+        height: 350px;
+    }
+    
+    .carousel-nav-btn {
+        width: 44px;
+        height: 44px;
+    }
+    
+    .carousel-nav-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .carousel-dot {
+        width: 12px;
+        height: 12px;
+    }
+    
+    .thumbnail-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .photo-counter {
+        font-size: 1.3rem;
+    }
+    
+    .current-photo {
+        font-size: 1.7rem;
+    }
+    
+    .photo-caption {
+        font-size: 1rem;
+    }
+    
+    .lightbox-image-container {
+        padding: 20px;
+    }
+    
+    .lightbox-close {
+        width: 40px;
+        height: 40px;
+        font-size: 2rem;
+    }
+    
+    .lightbox-prev,
+    .lightbox-next {
+        width: 50px;
+        height: 50px;
+        font-size: 2rem;
+    }
+}
+
+/* Responsive Design for Locations Section */
+@media (max-width: 1024px) {
+    .locations-container {
+        gap: 30px;
+    }
+    
+    .location-card {
+        min-width: 280px;
+    }
+    
+    .location-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .locations-section {
+        padding: 40px 20px;
+        margin: 40px 0;
+    }
+    
+    .section-title {
+        font-size: 2.4rem;
+    }
+    
+    .section-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .locations-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .location-card {
+        max-width: 100%;
+        min-width: 100%;
+    }
+    
+    .location-image {
+        height: 220px;
+    }
+    
+    .location-title {
+        font-size: 1.8rem;
+    }
+    
+    .location-detail {
+        font-size: 1rem;
+    }
+    
+    .location-address {
+        font-size: 1rem;
+        padding-left: 0;
+    }
+    
+    .google-maps-btn {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .locations-section {
+        padding: 30px 15px;
+        margin: 30px 0;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .location-image {
+        height: 200px;
+    }
+    
+    .location-content {
+        padding: 20px;
+    }
+    
+    .location-title {
+        font-size: 1.6rem;
+    }
+    
+    .location-type {
+        font-size: 0.8rem;
+        padding: 5px 12px;
+    }
+    
+    .google-maps-btn {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+    }
+}
+
+/* Responsive Design for Clothes Theme Section */
+@media (max-width: 1024px) {
+    .clothes-theme-container {
+        gap: 25px;
+    }
+    
+    .clothes-theme-card {
+        min-width: 230px;
+    }
+    
+    .clothes-theme-title {
+        font-size: 1.6rem;
+    }
+    
+    .clothes-theme-section .section-title {
+        font-size: 2.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .clothes-theme-section {
+        padding: 40px 20px;
+        margin: 40px 0;
+    }
+    
+    .clothes-theme-section .section-title {
+        font-size: 2.2rem;
+    }
+    
+    .clothes-theme-section .section-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .clothes-theme-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .clothes-theme-card {
+        max-width: 100%;
+        min-width: 100%;
+    }
+    
+    .attire-images {
+        gap: 10px;
+    }
+    
+    .attire-image-container {
+        width: 90px;
+    }
+    
+    .attire-image {
+        width: 90px;
+        height: 90px;
+    }
+}
+
+@media (max-width: 480px) {
+    .clothes-theme-section {
+        padding: 30px 15px;
+        margin: 30px 0;
+    }
+    
+    .clothes-theme-section .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .clothes-theme-section .section-subtitle {
+        font-size: 1rem;
+    }
+    
+    .clothes-theme-header {
+        padding: 20px 20px 10px;
+    }
+    
+    .clothes-theme-content {
+        padding: 0 20px 20px;
+    }
+    
+    .clothes-theme-title {
+        font-size: 1.4rem;
+    }
+    
+    .clothes-theme-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .attire-image-container {
+        width: 80px;
+    }
+    
+    .attire-image {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .image-label {
+        font-size: 0.75rem;
+    }
+    .clothes-theme-details {
+        padding: 12px;
+    }
+    
+    .clothes-theme-details li {
+        font-size: 0.9rem;
+    }
+}
+
+/* FAQ Section Styles */
+.faq-section {
+    background: linear-gradient(135deg, #fff9fb, #fff0f5);
+    padding: 60px 30px;
+    margin: 60px;
+    box-shadow: 0 20px 40px rgba(201, 79, 124, 0.15);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.faq-section .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.faq-section .section-title {
+    font-size: 3rem;
+    color: #4b2e2e;
+    margin-bottom: 15px;
+    font-family: 'Playfair Display', serif;
+    position: relative;
+    display: inline-block;
+}
+
+.faq-section .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #4b2e2e, #e67ba3);
+    border-radius: 2px;
+}
+
+.faq-section .section-subtitle {
+    font-size: 1.3rem;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(201, 79, 124, 0.1);
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    box-shadow: 0 8px 25px rgba(201, 79, 124, 0.1);
+}
+
+.faq-question {
+    width: 100%;
+    padding: 22px 25px;
+    background: white;
+    border: none;
+    text-align: left;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.faq-question:hover {
+    background: #fff9fb;
+    color: #4b2e2e;
+}
+
+.faq-question:focus {
+    outline: 2px solid #4b2e2e;
+    outline-offset: 2px;
+}
+
+.faq-question[aria-expanded="true"] {
+    background: #fff9fb;
+    color: #4b2e2e;
+}
+
+.faq-question[aria-expanded="true"] .faq-icon {
+    transform: rotate(45deg);
+    background: #4b2e2e;
+    color: white;
+}
+
+.faq-question-text {
+    flex: 1;
+    margin-right: 15px;
+}
+
+.faq-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    color: #4b2e2e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.faq-answer {
+    padding: 0 25px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, padding 0.3s ease;
+    background: white;
+}
+
+.faq-item.active .faq-answer {
+    padding: 0 25px 25px;
+    max-height: 1000px;
+}
+
+.faq-answer p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.faq-answer p:last-child {
+    margin-bottom: 0;
+}
+
+.faq-answer ul {
+    list-style: none;
+    padding-left: 20px;
+    margin: 15px 0;
+}
+
+.faq-answer li {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.faq-answer li::before {
+    content: '•';
+    color: #4b2e2e;
+    font-size: 1.5rem;
+    position: absolute;
+    left: 0;
+    top: -2px;
+}
+
+.faq-answer strong {
+    color: #4b2e2e;
+}
+
+.faq-answer em {
+    color: #666;
+    font-style: italic;
+}
+
+.faq-note {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    background: rgba(201, 79, 124, 0.05);
+    border-radius: 12px;
+    border-left: 4px solid #4b2e2e;
+}
+
+.faq-note p {
+    font-size: 1.1rem;
+    color: #666;
+    margin: 0;
+}
+
+.faq-note strong {
+    color: #4b2e2e;
+}
+
+/* Responsive Design for Gift Section */
+@media (max-width: 1024px) {
+    .gift-container {
+        gap: 25px;
+    }
+    
+    .gift-card {
+        min-width: 280px;
+    }
+    
+    .gift-title {
+        font-size: 1.6rem;
+    }
+    
+    .gift-section .section-title {
+        font-size: 2.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .gift-section {
+        padding: 40px 20px;
+        margin: 40px 0;
+    }
+    
+    .gift-section .section-title {
+        font-size: 2.2rem;
+    }
+    
+    .gift-section .section-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .gift-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .gift-card {
+        max-width: 100%;
+        min-width: 100%;
+    }
+    
+    .qr-code-container {
+        width: 220px;
+        height: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gift-section {
+        padding: 30px 15px;
+        margin: 30px 0;
+    }
+    
+    .gift-section .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .gift-section .section-subtitle {
+        font-size: 1rem;
+    }
+    
+    .gift-header {
+        padding: 20px 20px 10px;
+    }
+    
+    .gift-content {
+        padding: 0 20px 20px;
+    }
+    
+    .gift-title {
+        font-size: 1.4rem;
+    }
+    
+    .gift-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.8rem;
+    }
+    
+    .qr-code-container {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .gift-details {
+        padding: 12px;
+    }
+    
+    .gift-details li {
+        font-size: 0.9rem;
+    }
+    
+    .gift-note {
+        font-size: 1rem;
+        padding: 15px;
+    }
+}
+
+/* Responsive Design for FAQ Section */
+@media (max-width: 1024px) {
+    .faq-section .section-title {
+        font-size: 2.6rem;
+    }
+    
+    .faq-question {
+        font-size: 1.2rem;
+        padding: 20px 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .faq-section {
+        padding: 40px 20px;
+        margin: 40px 0;
+    }
+    
+    .faq-section .section-title {
+        font-size: 2.2rem;
+    }
+    
+    .faq-section .section-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .faq-question {
+        font-size: 1.1rem;
+        padding: 18px 20px;
+    }
+    
+    .faq-answer p,
+    .faq-answer li {
+        font-size: 1rem;
+    }
+    
+    .faq-note {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .faq-section {
+        padding: 30px 15px;
+        margin: 30px 0;
+    }
+    
+    .faq-section .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .faq-section .section-subtitle {
+        font-size: 1rem;
+    }
+    
+    .faq-question {
+        font-size: 1rem;
+        padding: 16px 18px;
+    }
+    
+    .faq-question-text {
+        margin-right: 10px;
+    }
+    
+    .faq-icon {
+        width: 22px;
+        height: 22px;
+        font-size: 1rem;
+    }
+    
+    .faq-answer {
+        padding: 0 18px;
+    }
+    
+    .faq-item.active .faq-answer {
+        padding: 0 18px 18px;
+    }
+    
+    .faq-answer p,
+    .faq-answer li {
+        font-size: 0.95rem;
+    }
+    
+    .faq-note {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+    
+    .faq-note p {
+        font-size: 0.95rem;
+    }
+}
+
+/* RSVP Section Styles */
+.rsvp-section {
+    background: linear-gradient(135deg, #fff9fb, #fff0f5);
+    padding: 60px 20px;
+    margin: 60px;
+    box-shadow: 0 15px 35px rgba(201, 79, 124, 0.1);
+}
+
+.rsvp-section .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.rsvp-section .section-title {
+    font-size: 3rem;
+    color: #4b2e2e;
+    margin-bottom: 10px;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    position: relative;
+    display: inline-block;
+}
+
+.rsvp-section .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #4b2e2e, #e67ba3);
+    border-radius: 2px;
+}
+
+.rsvp-section .section-subtitle {
+    font-size: 1.3rem;
+    color: #666;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+.rsvp-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.rsvp-instructions {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-left: 4px solid #4b2e2e;
+}
+
+.rsvp-instructions p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.rsvp-instructions p:last-child {
+    margin-bottom: 0;
+}
+
+.rsvp-details {
+    margin-top: 20px;
+    padding: 20px;
+    background: #fff9fb;
+    border-radius: 10px;
+}
+
+.rsvp-details h3 {
+    color: #4b2e2e;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.rsvp-details ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.rsvp-details li {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 10px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.rsvp-details li::before {
+    content: '❤️';
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-size: 1rem;
+}
+
+.google-form-container {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+    border: 1px solid rgba(201, 79, 124, 0.1);
+}
+
+.form-wrapper {
+    position: relative;
+}
+
+.google-form-iframe {
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.google-form-iframe:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.form-fallback {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    border-left: 4px solid #ff9800;
+    display: none;
+}
+
+.form-fallback p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.form-fallback a {
+    color: #4b2e2e;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form-fallback a:hover {
+    text-decoration: underline;
+}
+
+.form-fallback ul {
+    list-style: none;
+    padding-left: 20px;
+    margin-top: 10px;
+}
+
+.form-fallback li {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 8px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.form-fallback li::before {
+    content: '📞';
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-size: 1rem;
+}
+
+.form-fallback li:nth-child(2)::before {
+    content: '📧';
+}
+
+.form-fallback li:nth-child(3)::before {
+    content: '💬';
+}
+
+.rsvp-note {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #fff0f5, #ffe6f0);
+    border-radius: 15px;
+    border: 1px solid rgba(201, 79, 124, 0.2);
+}
+
+.rsvp-note p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.rsvp-note p:last-child {
+    margin-bottom: 0;
+}
+
+.rsvp-note strong {
+    color: #4b2e2e;
+}
+
+/* Responsive Design for RSVP Section */
+@media (max-width: 1024px) {
+    .rsvp-section .section-title {
+        font-size: 2.6rem;
+    }
+    
+    .google-form-iframe {
+        height: 700px;
+    }
+}
+
+@media (max-width: 768px) {
+    .rsvp-section {
+        padding: 40px 20px;
+    }
+    
+    .rsvp-section .section-title {
+        font-size: 2.2rem;
+    }
+    
+    .rsvp-section .section-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .rsvp-instructions {
+        padding: 20px;
+    }
+    
+    .rsvp-instructions p {
+        font-size: 1.1rem;
+    }
+    
+    .google-form-container {
+        padding: 20px;
+    }
+    
+    .google-form-iframe {
+        height: 600px;
+    }
+    
+    .rsvp-note {
+        padding: 15px;
+    }
+    
+    .rsvp-note p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .rsvp-section {
+        padding: 30px 15px;
+    }
+    
+    .rsvp-section .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .rsvp-section .section-subtitle {
+        font-size: 1rem;
+    }
+    
+    .rsvp-instructions {
+        padding: 15px;
+    }
+    
+    .rsvp-instructions p {
+        font-size: 1rem;
+    }
+    
+    .rsvp-details {
+        padding: 15px;
+    }
+    
+    .rsvp-details h3 {
+        font-size: 1.2rem;
+    }
+    
+    .rsvp-details li {
+        font-size: 1rem;
+    }
+    
+    .google-form-container {
+        padding: 15px;
+    }
+    
+    .google-form-iframe {
+        height: 500px;
+    }
+    
+    .form-fallback {
+        padding: 15px;
+    }
+    
+    .form-fallback p {
+        font-size: 1rem;
+    }
+    
+    .form-fallback li {
+        font-size: 1rem;
+    }
+    
+    .rsvp-note {
+        padding: 12px;
+    }
+    
+    .rsvp-note p {
+        font-size: 1rem;
+    }
+}
+
+/* Responsive Design for Wedding Footer */
+@media (max-width: 1024px) {
+    .marriage-date-display {
+        font-size: 3rem;
+    }
+    
+    .couple-names-footer {
+        font-size: 2.4rem;
+    }
+    
+    .quote-text {
+        font-size: 1.6rem;
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .contact-info, .social-links {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .wedding-footer {
+        padding: 30px 15px;
+    }
+    
+    .marriage-date-title {
+        font-size: 1.8rem;
+    }
+    
+    .marriage-date-display {
+        font-size: 2.5rem;
+    }
+    
+    .couple-names-footer {
+        font-size: 2rem;
+    }
+    
+    .quote-text {
+        font-size: 1.4rem;
+        padding: 0 10px;
+    }
+    
+    .cultural-title {
+        font-size: 1.5rem;
+    }
+    
+    .cultural-text {
+        font-size: 1.1rem;
+    }
+    
+    .footer-links {
+        padding: 20px;
+    }
+    
+    .contact-info h4, .social-links h4 {
+        font-size: 1.3rem;
+    }
+    
+    .social-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .footer-bottom {
+        padding: 20px 15px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .wedding-footer {
+        padding: 20px 10px;
+    }
+    
+    .marriage-date-section {
+        padding: 15px;
+    }
+    
+    .marriage-date-title {
+        font-size: 1.5rem;
+    }
+    
+    .marriage-date-display {
+        font-size: 2rem;
+    }
+    
+    .date-icon {
+        font-size: 2.5rem;
+    }
+    
+    .couple-names-footer {
+        font-size: 1.8rem;
+    }
+    
+    .couple-tagline {
+        font-size: 1rem;
+    }
+    
+    .romantic-quote {
+        padding: 20px 15px;
+    }
+    
+    .quote-text {
+        font-size: 1.2rem;
+    }
+    
+    .quote-icon {
+        font-size: 3rem;
+        top: 5px;
+        left: 10px;
+    }
+    
+    .cultural-section {
+        padding: 20px 15px;
+    }
+    
+    .cultural-title {
+        font-size: 1.3rem;
+    }
+    
+    .cultural-text {
+        font-size: 1rem;
+    }
+    
+    .cultural-tag {
+        font-size: 1rem;
+        padding: 6px 15px;
+    }
+    
+    .footer-links {
+        padding: 15px;
+        gap: 20px;
+    }
+    
+    .contact-info p {
+        font-size: 1rem;
+    }
+    
+    .social-icons {
+        gap: 15px;
+    }
+    
+    .social-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+    
+    .copyright {
+        font-size: 0.9rem;
+    }
+    
+    .credits {
+        font-size: 1rem;
+    }
+    
+    .footer-note {
+        font-size: 1rem;
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- Landing Page -->
+<section class="landing-page" id="landingPage">
+    <div class="landing-content">
+        <h2 class="wedding-title">Kasalan: You're Invited To Our Wedding</h2>
+        <div class="couple-names">Alex & Jamie</div>
+        <div class="wedding-date">June 18, 2026 • Bahay Kubo Garden Resort, Tagaytay</div>
+        <button class="open-invitation-btn" id="openInvitationBtn">Open Invitation</button>
+    </div>
+</section>
+
+    <!-- Main Content (Initially Hidden) -->
+    <section class="main-content" id="mainContent">
+        <div class="container">
+            <!-- Floating Audio Player Button -->
+            <div class="floating-audio-player">
+                <audio id="weddingAudio" preload="metadata">
+                    <source src="./public/sound/sound.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                <button class="floating-audio-btn" id="floatingPlayPauseBtn" aria-label="Play/Pause Wedding Song">
+                    <svg class="play-icon" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <svg class="pause-icon" viewBox="0 0 24 24">
+                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                    </svg>
+                    <span class="song-title">Paint of Love</span>
+                </button>
+                <div class="volume-control">
+                    <input type="range" class="volume-slider" id="floatingVolumeSlider" min="0" max="100" value="80" aria-label="Volume">
+                </div>
+            </div>
+            
+            <!-- Hero Banner Carousel (Minimal - No Controls) -->
+            <div class="hero-banner">
+                <div class="carousel-container">
+                    <div class="carousel-track">
+                        <!-- Slide 1 -->
+                        <div class="carousel-slide active" data-slide="1">
+                            <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                                <h2 class="couple-names-hero">Alex & Jamie</h2>
+                                <div class="wedding-date-hero">June 18, 2026</div>
+                                <div class="wedding-location">Bahay Kubo Garden Resort, Tagaytay</div>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="carousel-slide" data-slide="2">
+                            <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                                <h2 class="couple-names-hero">Alex & Jamie</h2>
+                                <div class="wedding-date-hero">June 18, 2026</div>
+                                <div class="wedding-location">Bahay Kubo Garden Resort, Tagaytay</div>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="carousel-slide" data-slide="3">
+                            <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                                <h2 class="couple-names-hero">Alex & Jamie</h2>
+                                <div class="wedding-date-hero">June 18, 2026</div>
+                                <div class="wedding-location">Garden Paradise Resort</div>
+                            </div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="carousel-slide" data-slide="4">
+                            <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                                <h2 class="couple-names-hero">Alex & Jamie</h2>
+                                <div class="wedding-date-hero">June 18, 2026</div>
+                                <div class="wedding-location">Garden Paradise Resort</div>
+                            </div>
+                        </div>
+                        <!-- Slide 5 -->
+                        <div class="carousel-slide" data-slide="5">
+                            <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                                <h2 class="couple-names-hero">Alex & Jamie</h2>
+                                <div class="wedding-date-hero">June 18, 2026</div>
+                                <div class="wedding-location">Garden Paradise Resort</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Countdown Section -->
+            <div class="countdown-section">
+                <div class="countdown-header">
+                    <h2 class="save-the-date">Save the Date • Markahan ang Petsa</h2>
+                    <div class="wedding-date-display">June 18, 2026</div>
+                    <p class="countdown-subtitle">Counting down to our special day</p>
+                </div>
+                
+                <div class="countdown-content">
+                    <!-- Countdown Timer (First) -->
+                    <div class="countdown-timer-container">
+                        <div class="timer-display">
+                            <div class="time-unit">
+                                <div class="time-value" id="days">00</div>
+                                <div class="time-label">Days</div>
+                            </div>
+                            <div class="time-separator">:</div>
+                            <div class="time-unit">
+                                <div class="time-value" id="hours">00</div>
+                                <div class="time-label">Hours</div>
+                            </div>
+                            <div class="time-separator">:</div>
+                            <div class="time-unit">
+                                <div class="time-value" id="minutes">00</div>
+                                <div class="time-label">Minutes</div>
+                            </div>
+                            <div class="time-separator">:</div>
+                            <div class="time-unit">
+                                <div class="time-value" id="seconds">00</div>
+                                <div class="time-label">Seconds</div>
+                            </div>
+                        </div>
+                        <div class="timer-message" id="timerMessage">Until we say "Oo" (I Do)</div>
+                    </div>
+                    
+                    <!-- Couple & Verse Flex Layout -->
+                    <div class="couple-verse-flex">
+                        <!-- Groom on Left -->
+                        <div class="image-container groom-image">
+                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Groom" class="couple-img">
+                            <div class="image-label">Jamie</div>
+                        </div>
+                        
+                        <!-- Favorite Verse in Center -->
+                        <div class="verse-container">
+                            <div class="verse-icon">💖</div>
+                            <p class="favorite-verse">
+                                "Love is patient, love is kind. It does not envy, it does not boast, it is not proud. It does not dishonor others, it is not self-seeking, it is not easily angered, it keeps no record of wrongs. Love does not delight in evil but rejoices with the truth. It always protects, always trusts, always hopes, always perseveres. Love never fails."
+                            </p>
+                            <div class="verse-reference">1 Corinthians 13:4-8</div>
+                        </div>
+                        
+                        <!-- Bride on Right -->
+                        <div class="image-container bride-image">
+                            <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bride" class="couple-img">
+                            <div class="image-label">Alex</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wedding Entourage Section with Video Background -->
+            <div class="wedding-invite-section">
+                <!-- Video Background -->
+                <video id="weddingVideo" class="video-background" autoplay muted loop playsinline poster="https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2">
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-couple-getting-married-under-a-tree-4895-large.mp4" type="video/mp4">
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-couple-getting-married-under-a-tree-4895-medium.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                
+                <!-- Fallback Image for browsers that don't support video -->
+                <img class="fallback-image" src="https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Wedding background">
+                
+                <!-- Semi-transparent Overlay -->
+                <div class="video-overlay"></div>
+                
+                <!-- Content Container -->
+                <div class="invite-content">
+                    <h2 class="invite-title">Our Wedding Entourage • Abay</h2>
+                    <p class="invite-subtitle">The special people who will stand with us as we exchange our vows</p>
+                    
+                    <!-- Entourage Images Gallery -->
+                    <div class="entourage-gallery">
+                        <div class="entourage-image-container">
+                            <div class="entourage-image" style="background-image:url('./public/entourage.png')">
+                           
+                            </div>
+                        </div>
+                        
+                        <div class="entourage-image-container">
+                            <div class="entourage-image" style="background-image:url('./public/entourage.png')">
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Prenup Photos Section (Sleek Minimal Design) -->
+            <div class="prenup-section">
+                <div class="section-header">
+                    <h2 class="section-title">✨ Our Love Story in Pictures ✨</h2>
+                    <p class="section-subtitle">Capturing moments of joy, laughter, and love before our big day</p>
+                </div>
+                
+                <div class="prenup-carousel-container">
+                    <!-- Main Carousel -->
+                    <div class="main-carousel" id="mainCarousel">
+                        <div class="carousel-track" id="prenupCarouselTrack">
+                            <!-- Slide 1 -->
+                            <div class="carousel-slide active" data-slide="1" data-caption="Our first meeting at the coffee shop" data-image="https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+                                <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                                <div class="slide-overlay"></div>
+                                <div class="slide-number">1 / 6</div>
+                            </div>
+                            <!-- Slide 4 -->
+                            <div class="carousel-slide" data-slide="2" data-caption="The proposal at our favorite park" data-image="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+                                <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                                <div class="slide-overlay"></div>
+                                <div class="slide-number">2 / 6</div>
+                            </div>
+                            <!-- Slide 5 -->
+                            <div class="carousel-slide" data-slide="3" data-caption="Prenup shoot in the flower garden" data-image="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+                                <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                                <div class="slide-overlay"></div>
+                                <div class="slide-number">3 / 6</div>
+                            </div>
+                            <!-- Slide 6 -->
+                            <div class="carousel-slide" data-slide="4" data-caption="Laughing together in the rain" data-image="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+                                <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1539635278303-d4002c07eae3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                                <div class="slide-overlay"></div>
+                                <div class="slide-number">4 / 6</div>
+                            </div>
+                            <!-- Slide 7 -->
+                            <div class="carousel-slide" data-slide="5" data-caption="Our favorite hiking trail" data-image="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+                                <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                                <div class="slide-overlay"></div>
+                                <div class="slide-number">5 / 6</div>
+                            </div>
+                            <!-- Slide 8 -->
+                            <div class="carousel-slide" data-slide="6" data-caption="Dreaming of our future together" data-image="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+                                <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                                <div class="slide-overlay"></div>
+                                <div class="slide-number">7 / 6</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Enhanced Navigation Buttons -->
+                        <button class="carousel-nav-btn-minimal prev-btn-minimal" id="prevBtn" aria-label="Previous photo">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                            </svg>
+                        </button>
+                        <button class="carousel-nav-btn-minimal next-btn-minimal" id="nextBtn" aria-label="Next photo">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                            </svg>
+                        </button>
+                        
+                        <!-- Progress Bar -->
+                        <div class="carousel-progress-bar">
+                            <div class="carousel-progress-fill" id="progressFill"></div>
+                        </div>
+                        
+                        <!-- Enhanced Dot Indicators -->
+                        <div class="carousel-dots-minimal" id="prenupCarouselDots">
+                            <button class="carousel-dot-minimal active" data-slide="1" aria-label="Go to slide 1"></button>
+                            <button class="carousel-dot-minimal" data-slide="2" aria-label="Go to slide 4"></button>
+                            <button class="carousel-dot-minimal" data-slide="3" aria-label="Go to slide 5"></button>
+                            <button class="carousel-dot-minimal" data-slide="4" aria-label="Go to slide 6"></button>
+                            <button class="carousel-dot-minimal" data-slide="5" aria-label="Go to slide 7"></button>
+                            <button class="carousel-dot-minimal" data-slide="6" aria-label="Go to slide 8"></button>
+                        </div>
+                        
+                        <!-- Autoplay Controls -->
+                        <div class="carousel-autoplay-controls">
+                            <button class="autoplay-toggle-btn" id="autoplayToggle" aria-label="Toggle autoplay">
+                                <svg class="pause-icon" viewBox="0 0 24 24" width="20" height="20">
+                                    <path fill="currentColor" d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                                </svg>
+                                <svg class="play-icon" viewBox="0 0 24 24" width="20" height="20" style="display: none;">
+                                    <path fill="currentColor" d="M8 5v14l11-7z"/>
+                                </svg>
+                            </button>
+                            <span class="autoplay-label">Auto</span>
+                        </div>
+                        
+                        <!-- Fullscreen Button -->
+                        <button class="fullscreen-btn" id="fullscreenBtn" aria-label="View fullscreen">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="currentColor" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <!-- Thumbnail Grid -->
+                    <div class="thumbnail-grid" id="thumbnailGrid">
+                        <div class="thumbnail-item active" data-slide="1">
+                            <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Photo 1" class="thumbnail-image">
+                            <div class="thumbnail-overlay">
+                                <span class="thumbnail-number">1</span>
+                            </div>
+                        </div>
+                        <div class="thumbnail-item" data-slide="2">
+                            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Photo 4" class="thumbnail-image">
+                            <div class="thumbnail-overlay">
+                                <span class="thumbnail-number">2</span>
+                            </div>
+                        </div>
+                        <div class="thumbnail-item" data-slide="3">
+                            <img src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Photo 5" class="thumbnail-image">
+                            <div class="thumbnail-overlay">
+                                <span class="thumbnail-number">3</span>
+                            </div>
+                        </div>
+                        <div class="thumbnail-item" data-slide="4">
+                            <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Photo 6" class="thumbnail-image">
+                            <div class="thumbnail-overlay">
+                                <span class="thumbnail-number">4</span>
+                            </div>
+                        </div>
+                        <div class="thumbnail-item" data-slide="5">
+                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Photo 7" class="thumbnail-image">
+                            <div class="thumbnail-overlay">
+                                <span class="thumbnail-number">5</span>
+                            </div>
+                        </div>
+                        <div class="thumbnail-item" data-slide="6">
+                            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Photo 8" class="thumbnail-image">
+                            <div class="thumbnail-overlay">
+                                <span class="thumbnail-number">6</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Photo Info -->
+                    <div class="photo-info-minimal">
+                        <div class="photo-counter-minimal">
+                            <span class="current-photo-minimal" id="currentPhoto">1</span>
+                            <span class="total-photos-minimal">/ 6</span>
+                        </div>
+                        <div class="photo-caption-minimal" id="photoCaption">
+                            Our first meeting at the coffee shop
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Enhanced Lightbox Modal -->
+                <div class="lightbox-modal" id="lightboxModal">
+                    <div class="lightbox-content">
+                        <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                            </svg>
+                        </button>
+                        <div class="lightbox-image-container">
+                            <img class="lightbox-image" id="lightboxImage" src="" alt="">
+                            <div class="lightbox-loader">
+                                <div class="loader-spinner"></div>
+                            </div>
+                        </div>
+                        <div class="lightbox-info">
+                            <div class="lightbox-counter" id="lightboxCounter">1 / 8</div>
+                            <div class="lightbox-caption" id="lightboxCaption"></div>
+                        </div>
+                        <div class="lightbox-nav">
+                            <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous photo">
+                                <svg viewBox="0 0 24 24" width="32" height="32">
+                                    <path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                                </svg>
+                            </button>
+                            <button class="lightbox-next" id="lightboxNext" aria-label="Next photo">
+                                <svg viewBox="0 0 24 24" width="32" height="32">
+                                    <path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wedding Locations Section -->
+            <div class="locations-section">
+                <div class="section-header">
+                    <h2 class="section-title">Wedding Locations</h2>
+                    <p class="section-subtitle">Join us at these beautiful venues for our ceremony and celebration</p>
+                </div>
+                
+                <div class="locations-container">
+                    <!-- Church/Ceremony Location Card -->
+                    <div class="location-card">
+                        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                             alt="St. Mary's Cathedral" class="location-image">
+                        <div class="location-content">
+                            <span class="location-type">Ceremony</span>
+                            <h3 class="location-title">St. Mary's Cathedral</h3>
+                            
+                            <div class="location-details">
+                                <div class="location-detail">
+                                    <svg class="location-icon" viewBox="0 0 24 24">
+                                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                    </svg>
+                                    <span>123 Cathedral Avenue, Metro City</span>
+                                </div>
+                                <div class="location-detail">
+                                    <svg class="location-icon" viewBox="0 0 24 24">
+                                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                    </svg>
+                                    <span>June 18, 2026 • 3:00 PM</span>
+                                </div>
+                            </div>
+                            
+                            <p class="location-address">
+                                A beautiful historic cathedral with stunning stained glass windows and peaceful gardens.
+                            </p>
+                            
+                            <a href="https://maps.google.com/?q=St.+Mary's+Cathedral,+123+Cathedral+Avenue,+Metro+City"
+                               target="_blank"
+                               class="google-maps-btn">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                View on Google Maps
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Reception Location Card -->
+                    <div class="location-card">
+                        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                             alt="Garden Paradise Resort" class="location-image">
+                        <div class="location-content">
+                            <span class="location-type">Reception</span>
+                            <h3 class="location-title">Garden Paradise Resort</h3>
+                            
+                            <div class="location-details">
+                                <div class="location-detail">
+                                    <svg class="location-icon" viewBox="0 0 24 24">
+                                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                    </svg>
+                                    <span>456 Garden Lane, Countryside</span>
+                                </div>
+                                <div class="location-detail">
+                                    <svg class="location-icon" viewBox="0 0 24 24">
+                                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                    </svg>
+                                    <span>June 18, 2026 • 4:30 PM</span>
+                                </div>
+                            </div>
+                            
+                            <p class="location-address">
+                                A luxurious resort with beautiful gardens, elegant ballrooms, and breathtaking views.
+                            </p>
+                            
+                            <a href="https://maps.google.com/?q=Garden+Paradise+Resort,+456+Garden+Lane,+Countryside"
+                               target="_blank"
+                               class="google-maps-btn">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                View on Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wedding Attire & Color Theme Section -->
+            
+                
+                <!-- Attire Cards Container -->
+                <section class="attire-section">
+
+       <div class="section-header">
+                    <h2 class="section-title">Kasuotan</h2>
+                    <p class="section-subtitle">Kasuotan at Kulay</p>
+                </div>
+
+    <!-- Ninong / Ninang -->
+    <div class="attire-row">
+
+        <div class="attire-images">
+            <img src="./public/Images/ninong-ninang.png" alt="Barong Tagalog">
+        </div>
+
+        <div class="attire-info">
+            <p><strong>Ninong:</strong> Barong Tagalog (puting panloob), itim na pantalon, itim na sapatos</p>
+            <p><strong>Ninang:</strong> Filipiniana long dress – Sage Green / Beige</p>
+
+            <div class="color-palette">
+                <span class="color sage"></span>
+                <span class="color beige"></span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Guests -->
+    <div class="attire-row">
+
+        <div class="attire-images">
+            <img src="./public/Images/bisita.png" alt="Barong Guest">
+        </div>
+
+        <div class="attire-info">
+
+            <h3>Bisita</h3>
+
+            <p><strong>Kalalakihan:</strong> Barong Tagalog / long sleeves, itim na pantalon</p>
+            <p><strong>Kababaihan:</strong> Modernong Filipiniana / Puff Sleeves Dress</p>
+
+            <p>Shades of light brown / Cream / Beige</p>
+
+            <div class="color-palette">
+                <span class="color brown"></span>
+                <span class="color cream"></span>
+                <span class="color beige"></span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+                
+            
+            <!-- Gift Registry & QR Code Section -->
+            <div class="gift-section">
+                <div class="section-header">
+                    <h2 class="section-title">Send Your Blessings</h2>
+                    <p class="section-subtitle">Pamamanhikan: A Filipino tradition of gift-giving to bless the couple's new journey together</p>
+                </div>
+
+                <div class="gift-container">
+                    <!-- Cash Gift Card -->
+                    <div class="gift-card cash-gift">
+                        <div class="filipino-element">💝</div>
+                        <div class="gift-header">
+                            <div class="gift-icon">💰</div>
+                            <h3 class="gift-title">Cash Gift (Aguinaldo)</h3>
+                            <div class="gift-subtitle">Traditional Monetary Blessing</div>
+                        </div>
+
+                        <div class="gift-content">
+                            <div class="qr-code-container">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://paypal.me/alexjamie2026"
+                                     alt="QR Code for Cash Gift" class="qr-code">
+                                <div class="qr-overlay">
+                                    <button class="download-btn" onclick="downloadQR('cash')">📥 Download</button>
+                                </div>
+                            </div>
+                            
+                            <p class="gift-description">
+                                In Filipino tradition, cash gifts (aguinaldo) symbolize prosperity and support for the couple's new home. Scan to send via PayPal or digital wallet.
+                            </p>
+                            
+                            <div class="gift-details">
+                                <h4>How to Use</h4>
+                                <ul>
+                                    <li>Scan QR code with your phone camera</li>
+                                    <li>Follow the link to our PayPal.Me page</li>
+                                    <li>Enter any amount as your blessing</li>
+                                    <li>Add a personal message if desired</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="alternative-instructions">
+                                <strong>Alternative:</strong> If you can't scan, visit <strong>paypal.me/alexjamie2026</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wedding Registry Card -->
+                    <div class="gift-card wedding-registry">
+                        <div class="filipino-element">🎁</div>
+                        <div class="gift-header">
+                            <div class="gift-icon">🛍️</div>
+                            <h3 class="gift-title">Wedding Registry</h3>
+                            <div class="gift-subtitle">Gifts for Our New Home</div>
+                        </div>
+
+                        <div class="gift-content">
+                            <div class="qr-code-container">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://www.amazon.com/wedding-registry/alex-jamie-june-2026"
+                                     alt="QR Code for Wedding Registry" class="qr-code">
+                                <div class="qr-overlay">
+                                    <button class="download-btn" onclick="downloadQR('registry')">📥 Download</button>
+                                </div>
+                            </div>
+                            
+                            <p class="gift-description">
+                                Choose from our curated registry of home essentials and experiences. Your gift will help us build our first home together.
+                            </p>
+                            
+                            <div class="gift-details">
+                                <h4>How to Use</h4>
+                                <ul>
+                                    <li>Scan QR code to view our registry</li>
+                                    <li>Browse available items</li>
+                                    <li>Select and purchase any item</li>
+                                    <li>It will be shipped directly to us</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="alternative-instructions">
+                                <strong>Alternative:</strong> Visit <strong>amazon.com/wedding-registry/alex-jamie-june-2026</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bank Transfer Card -->
+                    <div class="gift-card bank-transfer">
+                        <div class="filipino-element">🏦</div>
+                        <div class="gift-header">
+                            <div class="gift-icon">💳</div>
+                            <h3 class="gift-title">Bank Transfer</h3>
+                            <div class="gift-subtitle">Direct Deposit for Filipino Guests</div>
+                        </div>
+
+                        <div class="gift-content">
+                            <div class="qr-code-container">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=BPI%20Account%3A%201234-5678-90%0AName%3A%20Alex%20%26%20Jamie%20Santos%0ABranch%3A%20Makati%20City"
+                                     alt="QR Code for Bank Transfer" class="qr-code">
+                                <div class="qr-overlay">
+                                    <button class="download-btn" onclick="downloadQR('bank')">📥 Download</button>
+                                </div>
+                            </div>
+                            
+                            <p class="gift-description">
+                                For guests in the Philippines, you can transfer directly to our BPI account. This is especially convenient for local bank transfers.
+                            </p>
+                            
+                            <div class="gift-details">
+                                <h4>Bank Details</h4>
+                                <ul>
+                                    <li><strong>Bank:</strong> Bank of the Philippine Islands (BPI)</li>
+                                    <li><strong>Account:</strong> 1234-5678-90</li>
+                                    <li><strong>Account Name:</strong> Alex & Jamie Santos</li>
+                                    <li><strong>Branch:</strong> Makati City</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="alternative-instructions">
+                                <strong>Alternative:</strong> Use mobile banking app with account details above
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gift-note">
+                    <p>💖 <em>Maraming salamat po!</em> (Thank you very much!) Your blessings, in any form, are deeply appreciated as we begin our married life together.</p>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <div class="section-header">
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-subtitle">Wedding Details & Information</p>
+                </div>
+                
+                <div class="faq-container">
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1">
+                            <span class="faq-question-text">What is the dress code for the wedding?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-1">
+                            <p>The dress code is <strong>Semi-Formal / Garden Party Attire</strong>. For ladies: floral dresses, elegant skirts, or dressy separates. For gentlemen: dress pants with a button-down shirt, optionally with a blazer. We encourage wearing light, pastel colors to match our garden theme.</p>
+                            <p><em>Filipino cultural note:</em> Traditional Filipino attire (Barong Tagalog for men, Filipiniana for women) is also welcome and appreciated!</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
+                            <span class="faq-question-text">What are your gift preferences?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-2">
+                            <p>We appreciate any form of blessing! We have three options:</p>
+                            <ul>
+                                <li><strong>Cash gifts (Aguinaldo):</strong> Traditional monetary blessing for our new home</li>
+                                <li><strong>Wedding registry:</strong> Home essentials from our curated list</li>
+                                <li><strong>Bank transfer:</strong> Direct deposit for Filipino guests</li>
+                            </ul>
+                            <p>Please see the "Send Your Blessings" section above for QR codes and details.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Item 3 -->
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
+                            <span class="faq-question-text">When is the RSVP deadline?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-3">
+                            <p>Please RSVP by <strong>May 18, 2026</strong>. This helps us with finalizing seating arrangements, catering, and other logistics.</p>
+                            <p>You can RSVP by clicking the "RSVP Now" button below or by contacting us directly if you have any difficulties with the online form.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Item 4 -->
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
+                            <span class="faq-question-text">What are the ceremony and reception details?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-4">
+                            <p><strong>Ceremony:</strong> 3:00 PM - 4:00 PM at the Garden Chapel</p>
+                            <p><strong>Cocktail Hour:</strong> 4:00 PM - 4:30 PM in the Garden Terrace</p>
+                            <p><strong>Reception:</strong> 4:30 PM - 10:00 PM in the Grand Ballroom</p>
+                            <p><strong>Program Highlights:</strong> Traditional Filipino wedding rituals (pamamanhikan blessing), dinner, speeches, and dancing.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Item 5 -->
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-5">
+                            <span class="faq-question-text">Is there parking available at the venue?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-5">
+                            <p>Yes! Garden Paradise Resort offers complimentary valet parking for all wedding guests. The parking area is located at the east side of the resort.</p>
+                            <p>For guests using ride-sharing services, the drop-off point is at the main entrance. We recommend arriving 30 minutes before the ceremony to allow time for parking and seating.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Item 6 -->
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-6">
+                            <span class="faq-question-text">Are children welcome at the wedding?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-6">
+                            <p>While we love children, we've decided to make our wedding an <strong>adults-only celebration</strong> to allow all guests to relax and enjoy the evening.</p>
+                            <p>We appreciate your understanding and hope this advance notice helps you arrange for childcare. Please indicate in your RSVP if you need assistance with local childcare recommendations.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Item 7 -->
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-7">
+                            <span class="faq-question-text">Will there be any COVID-19 precautions?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-7">
+                            <p>We will follow local health guidelines at the time of the wedding. Currently, no restrictions are in place, but we will provide hand sanitizing stations throughout the venue.</p>
+                            <p>If you're feeling unwell or have any symptoms, we encourage you to stay home and join us virtually via our live stream (link will be provided closer to the date).</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Item 8 -->
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-8">
+                            <span class="faq-question-text">What Filipino traditions will be included?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-8">
+                            <p>As a Filipino-American couple, we're incorporating several cultural traditions:</p>
+                            <ul>
+                                <li><strong>Pamamanhikan:</strong> Traditional blessing ceremony</li>
+                                <li><strong>Money Dance:</strong> Guests pin money on the couple's attire during the reception</li>
+                                <li><strong>Arrhae:</strong> Coin ceremony symbolizing prosperity</li>
+                                <li><strong>Veil & Cord:</strong> Symbolic rituals representing unity</li>
+                                <li><strong>Traditional Filipino dishes</strong> will be served during the reception</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-note">
+                    <p>💐 Have more questions? Feel free to contact us at <strong>alexandjamie2026@gmail.com</strong> or call/text at <strong>(+63) 912-345-6789</strong>.</p>
+                </div>
+            </div>
+            
+            <!-- RSVP Section -->
+            <div class="rsvp-section">
+                <div class="section-header">
+                    <h2 class="section-title">Confirm Your Attendance</h2>
+                    <p class="section-subtitle">Paki-sagot po ang aming RSVP form</p>
+                </div>
+                
+                <div class="rsvp-container">
+                    <div class="rsvp-instructions">
+                        <p>We kindly request your response by <strong>May 18, 2026</strong> to help us with final arrangements.</p>
+                        <p>Please fill out the form below with your details and attendance confirmation.</p>
+                        <div class="rsvp-details">
+                            <h3>Important Information:</h3>
+                            <ul>
+                                <li>Please indicate the number of guests attending</li>
+                                <li>Specify any dietary restrictions or allergies</li>
+                                <li>Let us know if you need transportation assistance</li>
+                                <li>Mention any special requests or accommodations</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="google-form-container">
+                        <div class="form-wrapper">
+                            <!-- Google Form iframe -->
+                            <iframe
+                                src="https://docs.google.com/forms/d/e/1FAIpQLSekpYhHh4Nk8pT61KWvCq9J-1-F5YY6Kb-D4XE0JI6vvb3R-w/viewform?fbclid=IwY2xjawQiMspleHRuA2FlbQIxMQBzcnRjBmFwcF9pZAEwAAEeaEwdQ8yqROOHnhtYjuIflwK4ZsQfFuLDLBWewDHX36XadACQqIgPV--g-TM_aem_nTMSKr1j8OrmiOhh8SHfQA"
+                                width="100%"
+                                height="800"
+                                frameborder="0"
+                                marginheight="0"
+                                marginwidth="0"
+                                title="Wedding RSVP Form"
+                                class="google-form-iframe"
+                                loading="lazy">
+                                Loading Google Form...
+                            </iframe>
+                            
+                            <div class="form-fallback">
+                                <p>If the form above is not loading, you can <a href="https://docs.google.com/forms/d/e/1FAIpQLSfEXAMPLE-FORM-ID/viewform" target="_blank">access the RSVP form here</a>.</p>
+                                <p>Alternatively, you can RSVP via:</p>
+                                <ul>
+                                    <li><strong>Email:</strong> alexandjamie2026@gmail.com</li>
+                                    <li><strong>Phone/Text:</strong> (+63) 912-345-6789</li>
+                                    <li><strong>Messenger:</strong> @AlexAndJamie2026</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rsvp-note">
+                        <p>💖 <strong>Maraming salamat po!</strong> Your response means the world to us as we prepare for our special day.</p>
+                        <p>For any questions or concerns, please don't hesitate to contact us.</p>
+                    </div>
+                </div>
+            </div>
+            
+        
+        <div class="footer">
+            <div class="wedding-footer">
+                <!-- Decorative floating hearts -->
+                <div class="decorative-heart">❤️</div>
+                <div class="decorative-heart">💖</div>
+                <div class="decorative-heart">💕</div>
+                <div class="decorative-heart">💗</div>
+                
+                <!-- Floral pattern background -->
+                <div class="floral-pattern"></div>
+                
+                <!-- Decorative top border -->
+                <div class="footer-border"></div>
+                
+                <!-- Main footer content -->
+                <div class="footer-content">
+                    <!-- Marriage Date Section -->
+                    <div class="marriage-date-section">
+                        <div class="date-icon">💍</div>
+                        <h2 class="marriage-date-title">Our Wedding Day</h2>
+                        <div class="marriage-date-display">June 18, 2026</div>
+                        <div class="date-subtitle">A day we'll cherish forever</div>
+                    </div>
+                    
+                   
+                    <!-- Contact and Social Links -->
+                    <div class="footer-links">
+                        <div class="contact-info">
+                            <h4>Contact Us</h4>
+                            <p>📧 alex.jamie.wedding2026@example.com</p>
+                            <p>📱 +63 912 345 6789</p>
+                        </div>
+                       
+                    </div>
+                    
+                    <!-- Copyright and Credits -->
+                    <div class="footer-bottom">
+                        <div class="copyright">
+                            © 2026 Alex & Jamie's Wedding. All rights reserved.
+                        </div>
+                        <div class="credits">
+                            Made with ❤️ for our special day | Website designed with love
+                        </div>
+                        <div class="footer-note">
+                            Thank you for being part of our love story
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Decorative bottom border -->
+                <div class="footer-border bottom"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const landingPage = document.getElementById('landingPage');
+    const mainContent = document.getElementById('mainContent');
+    const openInvitationBtn = document.getElementById('openInvitationBtn');
+    
+    openInvitationBtn.addEventListener('click', function() {
+        // Add fade-out animation to landing page
+        landingPage.style.opacity = '0';
+        landingPage.style.visibility = 'hidden';
+        
+        // Show main content with fade-in animation
+        setTimeout(() => {
+            mainContent.classList.add('show');
+        }, 300);
+        
+        // Optional: Add a subtle scroll to top of main content
+        setTimeout(() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 500);
+    });
+    
+    // Optional: Add keyboard support (Enter key to open invitation)
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter' && landingPage.style.visibility !== 'hidden') {
+            openInvitationBtn.click();
+        }
+    });
+    
+    // Landing Page Background Image Slideshow
+    const backgroundImages = [
+        'https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80',
+        'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80',
+        'https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80',
+        'https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80',
+        'https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'
+    ];
+    
+    let currentBackgroundIndex = Math.floor(Math.random() * backgroundImages.length);
+    
+    // Set initial random background
+    landingPage.style.backgroundImage = `url('${backgroundImages[currentBackgroundIndex]}')`;
+    
+    function changeLandingBackground() {
+        if (landingPage.style.visibility !== 'hidden') {
+            currentBackgroundIndex = (currentBackgroundIndex + 1) % backgroundImages.length;
+            landingPage.style.backgroundImage = `url('${backgroundImages[currentBackgroundIndex]}')`;
+        }
+    }
+    
+    // Change background image every 5 seconds
+    setInterval(changeLandingBackground, 5000);
+    
+    // Floating Audio Player Functionality
+    const audio = document.getElementById('weddingAudio');
+    const floatingPlayPauseBtn = document.getElementById('floatingPlayPauseBtn');
+    const floatingVolumeSlider = document.getElementById('floatingVolumeSlider');
+    
+    // Update UI based on playback state
+    function updatePlayPauseUI() {
+        const isPlaying = !audio.paused;
+        floatingPlayPauseBtn.classList.toggle('playing', isPlaying);
+        floatingPlayPauseBtn.setAttribute('aria-label', isPlaying ? 'Pause Wedding Song' : 'Play Wedding Song');
+    }
+    
+    // Initialize audio player
+    function initAudioPlayer() {
+        // Set initial volume from slider
+        audio.volume = floatingVolumeSlider.value / 100;
+        
+        // Update play/pause button state
+        audio.addEventListener('play', updatePlayPauseUI);
+        audio.addEventListener('pause', updatePlayPauseUI);
+        
+        // Handle audio ended
+        audio.addEventListener('ended', () => {
+            floatingPlayPauseBtn.classList.remove('playing');
+        });
+        
+        // Handle audio errors
+        audio.addEventListener('error', () => {
+            console.error('Audio loading error:', audio.error);
+        });
+        
+        // Play/Pause button click
+        floatingPlayPauseBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play().catch(e => {
+                    console.error('Playback failed:', e);
+                });
+            } else {
+                audio.pause();
+            }
+        });
+        
+        // Volume slider change
+        floatingVolumeSlider.addEventListener('input', () => {
+            audio.volume = floatingVolumeSlider.value / 100;
+            audio.muted = floatingVolumeSlider.value === 0;
+        });
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            
+            switch(e.key) {
+                case ' ':
+                case 'Spacebar':
+                    e.preventDefault();
+                    floatingPlayPauseBtn.click();
+                    break;
+                case 'ArrowUp':
+                    e.preventDefault();
+                    floatingVolumeSlider.value = Math.min(100, parseInt(floatingVolumeSlider.value) + 10);
+                    floatingVolumeSlider.dispatchEvent(new Event('input'));
+                    break;
+                case 'ArrowDown':
+                    e.preventDefault();
+                    floatingVolumeSlider.value = Math.max(0, parseInt(floatingVolumeSlider.value) - 10);
+                    floatingVolumeSlider.dispatchEvent(new Event('input'));
+                    break;
+                case 'm':
+                case 'M':
+                    e.preventDefault();
+                    audio.muted = !audio.muted;
+                    if (audio.muted) {
+                        floatingVolumeSlider.value = 0;
+                    } else {
+                        floatingVolumeSlider.value = audio.volume * 100;
+                    }
+                    break;
+            }
+        });
+        
+        // Auto-play when main content is revealed (after landing page transition)
+        const originalOpenInvitationHandler = openInvitationBtn.onclick;
+        openInvitationBtn.addEventListener('click', () => {
+            // Wait for transition to complete, then start audio
+            setTimeout(() => {
+                if (!audio.paused) return;
+                audio.play().catch(e => {
+                    console.log('Auto-play prevented by browser. User interaction required.');
+                });
+            }, 800); // Slightly after the main content fade-in
+        });
+        
+        // Initialize UI
+        updatePlayPauseUI();
+    }
+    
+    // Initialize audio player when DOM is ready
+    initAudioPlayer();
+    
+    // Hero Banner Carousel Functionality (Minimal - Auto-only)
+    const carouselTrack = document.querySelector('.carousel-track');
+    const carouselSlides = document.querySelectorAll('.carousel-slide');
+    
+    let currentSlide = 0;
+    let slideCount = carouselSlides.length;
+    let autoplayInterval;
+    const autoplayDelay = 5000; // 5 seconds
+    
+    // Initialize carousel
+    function initCarousel() {
+        updateCarousel();
+        startAutoplay();
+        setupTouchSupport();
+    }
+    
+    // Update carousel position and active states
+    function updateCarousel() {
+        // Update track position
+        carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+        
+        // Update slide active states
+        carouselSlides.forEach((slide, index) => {
+            slide.classList.toggle('active', index === currentSlide);
+        });
+    }
+    
+    // Go to next slide
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slideCount;
+        updateCarousel();
+    }
+    
+    // Autoplay functionality
+    function startAutoplay() {
+        if (autoplayInterval) clearInterval(autoplayInterval);
+        
+        autoplayInterval = setInterval(() => {
+            nextSlide();
+        }, autoplayDelay);
+    }
+    
+    function stopAutoplay() {
+        if (autoplayInterval) clearInterval(autoplayInterval);
+    }
+    
+    // Touch support for mobile
+    function setupTouchSupport() {
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const swipeThreshold = 50;
+        
+        function handleTouchStart(e) {
+            touchStartX = e.touches[0].clientX;
+            stopAutoplay();
+        }
+        
+        function handleTouchMove(e) {
+            touchEndX = e.touches[0].clientX;
+        }
+        
+        function handleTouchEnd() {
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swipe left - next slide
+                    nextSlide();
+                } else {
+                    // Swipe right - previous slide
+                    currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+                    updateCarousel();
+                }
+            }
+            
+            startAutoplay();
+        }
+        
+        const carouselContainer = document.querySelector('.carousel-container');
+        carouselContainer.addEventListener('touchstart', handleTouchStart);
+        carouselContainer.addEventListener('touchmove', handleTouchMove);
+        carouselContainer.addEventListener('touchend', handleTouchEnd);
+        
+        // Pause autoplay on hover (for desktop)
+        carouselContainer.addEventListener('mouseenter', stopAutoplay);
+        carouselContainer.addEventListener('mouseleave', startAutoplay);
+    }
+    
+    // Touch swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const swipeThreshold = 50;
+    
+    function handleTouchStart(e) {
+        touchStartX = e.touches[0].clientX;
+        stopAutoplay();
+    }
+    
+    function handleTouchMove(e) {
+        touchEndX = e.touches[0].clientX;
+    }
+    
+    function handleTouchEnd() {
+        const diff = touchStartX - touchEndX;
+        
+        if (Math.abs(diff) > swipeThreshold) {
+            if (diff > 0) {
+                // Swipe left - next slide
+                nextSlide();
+            } else {
+                // Swipe right - previous slide
+                prevSlide();
+            }
+        }
+        
+        if (autoplayActive) {
+            startAutoplay();
+        }
+    }
+    
+    // Initialize carousel
+    initCarousel();
+    
+    // Ensure wedding video plays
+    const weddingVideo = document.getElementById('weddingVideo');
+    if (weddingVideo) {
+        // Try to play the video
+        weddingVideo.play().catch(error => {
+            console.log('Video autoplay failed:', error);
+            // If autoplay fails, show fallback image
+            const fallbackImage = document.querySelector('.fallback-image');
+            if (fallbackImage) {
+                fallbackImage.style.display = 'block';
+            }
+        });
+    }
+    
+    // Countdown Timer Functionality
+    const weddingDate = new Date('June 18, 2026 15:00:00').getTime(); // June 18, 2026 at 3:00 PM
+    const daysElement = document.getElementById('days');
+    const hoursElement = document.getElementById('hours');
+    const minutesElement = document.getElementById('minutes');
+    const secondsElement = document.getElementById('seconds');
+    const timerMessage = document.getElementById('timerMessage');
+    
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const timeRemaining = weddingDate - now;
+        
+        // If the wedding date has passed
+        if (timeRemaining < 0) {
+            daysElement.textContent = '00';
+            hoursElement.textContent = '00';
+            minutesElement.textContent = '00';
+            secondsElement.textContent = '00';
+            timerMessage.textContent = "We're married! 🎉";
+            return;
+        }
+        
+        // Calculate days, hours, minutes, seconds
+        const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+        
+        // Update display with leading zeros
+        daysElement.textContent = days.toString().padStart(2, '0');
+        hoursElement.textContent = hours.toString().padStart(2, '0');
+        minutesElement.textContent = minutes.toString().padStart(2, '0');
+        secondsElement.textContent = seconds.toString().padStart(2, '0');
+        
+        // Update message based on time remaining
+        if (days === 0 && hours === 0 && minutes === 0 && seconds < 60) {
+            timerMessage.textContent = "Almost there! Get ready!";
+        } else if (days === 0) {
+            timerMessage.textContent = "Today's the day! 🎊";
+        } else if (days < 7) {
+            timerMessage.textContent = "Less than a week to go!";
+        } else if (days < 30) {
+            timerMessage.textContent = "Counting down the days";
+        } else {
+            timerMessage.textContent = "Until we say 'I Do'";
+        }
+        
+        // Add animation class for tick effect
+        secondsElement.classList.add('tick');
+        setTimeout(() => secondsElement.classList.remove('tick'), 300);
+    }
+    
+    // Initialize countdown immediately
+    updateCountdown();
+    
+    // Update countdown every second
+    const countdownInterval = setInterval(updateCountdown, 1000);
+    
+    // Handle timezone display
+    const timezoneInfo = document.createElement('div');
+    timezoneInfo.className = 'timezone-info';
+    timezoneInfo.textContent = `All times are in your local timezone (${Intl.DateTimeFormat().resolvedOptions().timeZone})`;
+    document.querySelector('.countdown-timer-container').appendChild(timezoneInfo);
+    
+    // Wedding Invite Video Background Fallback
+    const videoBackground = document.querySelector('.video-background');
+    const fallbackImage = document.querySelector('.fallback-image');
+    
+    if (videoBackground) {
+        // Check if video can play
+        const video = videoBackground;
+        const canPlayPromise = video.play();
+        
+        if (canPlayPromise !== undefined) {
+            canPlayPromise.catch(error => {
+                // Video failed to autoplay, show fallback image
+                console.log('Video autoplay failed, showing fallback image:', error);
+                video.style.display = 'none';
+                if (fallbackImage) {
+                    fallbackImage.style.display = 'block';
+                }
+            });
+        }
+        
+        // Also handle cases where video element doesn't support the format
+        video.addEventListener('error', () => {
+            console.log('Video loading error, showing fallback image');
+            video.style.display = 'none';
+            if (fallbackImage) {
+                fallbackImage.style.display = 'block';
+            }
+        });
+        
+        // For mobile devices, ensure video is muted and playsinline
+        video.setAttribute('playsinline', '');
+        video.setAttribute('muted', '');
+        
+        // Try to play video on user interaction for better mobile support
+        document.addEventListener('click', function playVideoOnInteraction() {
+            if (video.paused) {
+                video.play().catch(e => console.log('Interactive play failed:', e));
+            }
+            document.removeEventListener('click', playVideoOnInteraction);
+        }, { once: true });
+    }
+    
+    // Gift Section QR Code Download Functionality
+    function downloadQR(type) {
+        const qrUrls = {
+            'cash': 'https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=https://paypal.me/alexjamie2026',
+            'registry': 'https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=https://www.amazon.com/wedding-registry/alex-jamie-june-2026',
+            'bank': 'https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=BPI%20Account%3A%201234-5678-90%0AName%3A%20Alex%20%26%20Jamie%20Santos%0ABranch%3A%20Makati%20City'
+        };
+        
+        const url = qrUrls[type];
+        if (!url) return;
+        
+        // Create a temporary link element
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `wedding-gift-qr-${type}.png`;
+        link.target = '_blank';
+        
+        // Trigger download
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        // Show feedback
+        const feedback = document.createElement('div');
+        feedback.textContent = `QR code for ${type} gift downloaded!`;
+        feedback.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            animation: fadeInOut 2s ease;
+        `;
+        document.body.appendChild(feedback);
+        
+        setTimeout(() => {
+            document.body.removeChild(feedback);
+        }, 2000);
+    }
+    
+    // Add CSS for fadeInOut animation
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(-10px); }
+            15% { opacity: 1; transform: translateY(0); }
+            85% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-10px); }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // RSVP Form Fallback Detection
+    const rsvpIframe = document.querySelector('.google-form-iframe');
+    const formFallback = document.querySelector('.form-fallback');
+    
+    if (rsvpIframe) {
+        // Check if iframe loaded successfully
+        rsvpIframe.addEventListener('load', function() {
+            console.log('Google Form iframe loaded successfully');
+            // Hide fallback if form loads
+            if (formFallback) {
+                formFallback.style.display = 'none';
+            }
+        });
+        
+        rsvpIframe.addEventListener('error', function() {
+            console.log('Google Form iframe failed to load');
+            // Show fallback if form fails to load
+            if (formFallback) {
+                formFallback.style.display = 'block';
+            }
+        });
+        
+        // Also check after a timeout
+        setTimeout(() => {
+            if (rsvpIframe.contentWindow && rsvpIframe.contentWindow.document) {
+                // If we can access the iframe content, it's loaded
+                try {
+                    const iframeDoc = rsvpIframe.contentWindow.document;
+                    if (iframeDoc.body && iframeDoc.body.children.length > 0) {
+                        console.log('Google Form iframe content detected');
+                        if (formFallback) {
+                            formFallback.style.display = 'none';
+                        }
+                    }
+                } catch (e) {
+                    // Cross-origin restriction, can't access
+                    console.log('Cannot access iframe content due to CORS');
+                }
+            }
+        }, 3000);
+    }
+
+    // FAQ Accordion Functionality
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    
+    faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+            const isExpanded = question.getAttribute('aria-expanded') === 'true';
+            const answerId = question.getAttribute('aria-controls');
+            const answer = document.getElementById(answerId);
+            const faqItem = question.closest('.faq-item');
+            
+            // Close all other FAQ items (optional: can be changed to allow multiple open)
+            if (!isExpanded) {
+                faqQuestions.forEach(q => {
+                    if (q !== question && q.getAttribute('aria-expanded') === 'true') {
+                        q.setAttribute('aria-expanded', 'false');
+                        const otherAnswerId = q.getAttribute('aria-controls');
+                        const otherAnswer = document.getElementById(otherAnswerId);
+                        const otherItem = q.closest('.faq-item');
+                        otherItem.classList.remove('active');
+                        otherAnswer.style.maxHeight = null;
+                    }
+                });
+            }
+            
+            // Toggle current item
+            question.setAttribute('aria-expanded', !isExpanded);
+            faqItem.classList.toggle('active', !isExpanded);
+            
+            if (!isExpanded) {
+                // Open
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+            } else {
+                // Close
+                answer.style.maxHeight = null;
+            }
+        });
+        
+        // Keyboard support
+        question.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                question.click();
+            }
+        });
+    });
+    
+    // Initialize all FAQ answers as closed
+    document.querySelectorAll('.faq-answer').forEach(answer => {
+        answer.style.maxHeight = null;
+    });
+    
+    // ========================================
+    // Enhanced Prenup Photos Carousel
+    // ========================================
+    let prenupCurrentSlide = 0;
+    let prenupAutoplayInterval;
+    let prenupIsAutoplayActive = true;
+    const prenupTotalSlides = 8;
+    
+    // Go to specific slide
+    function goToPrenupSlide(index) {
+        const carouselTrack = document.getElementById('prenupCarouselTrack');
+        const slides = document.querySelectorAll('#prenupCarouselTrack .carousel-slide');
+        const dots = document.querySelectorAll('#prenupCarouselDots .carousel-dot-minimal');
+        const thumbnails = document.querySelectorAll('#thumbnailGrid .thumbnail-item');
+        const progressFill = document.getElementById('progressFill');
+        
+        if (!carouselTrack || !slides.length) return;
+        
+        // Update current slide
+        prenupCurrentSlide = index;
+        
+        // Update track position
+        carouselTrack.style.transform = `translateX(-${prenupCurrentSlide * 100}%)`;
+        
+        // Update active states
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === prenupCurrentSlide);
+        });
+        
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === prenupCurrentSlide);
+        });
+        
+        thumbnails.forEach((thumbnail, i) => {
+            thumbnail.classList.toggle('active', i === prenupCurrentSlide);
+        });
+        
+        // Update progress bar
+        if (progressFill) {
+            const progressPercent = ((prenupCurrentSlide + 1) / prenupTotalSlides) * 100;
+            progressFill.style.width = `${progressPercent}%`;
+        }
+        
+        // Update photo info
+        updatePrenupPhotoInfo();
+        
+        // Reset autoplay timer
+        resetPrenupAutoplay();
+    }
+    
+    // Next slide
+    function nextPrenupSlide() {
+        const nextIndex = (prenupCurrentSlide + 1) % prenupTotalSlides;
+        goToPrenupSlide(nextIndex);
+    }
+    
+    // Previous slide
+    function prevPrenupSlide() {
+        const prevIndex = (prenupCurrentSlide - 1 + prenupTotalSlides) % prenupTotalSlides;
+        goToPrenupSlide(prevIndex);
+    }
+    
+    // Update photo counter and caption
+    function updatePrenupPhotoInfo() {
+        const currentPhotoEl = document.getElementById('currentPhoto');
+        const photoCaptionEl = document.getElementById('photoCaption');
+        const slides = document.querySelectorAll('#prenupCarouselTrack .carousel-slide');
+        
+        if (currentPhotoEl) {
+            currentPhotoEl.textContent = prenupCurrentSlide + 1;
+        }
+        
+        const currentSlide = slides[prenupCurrentSlide];
+        if (currentSlide && photoCaptionEl) {
+            photoCaptionEl.textContent = currentSlide.dataset.caption || '';
+        }
+    }
+    
+    // Autoplay functions
+    function startPrenupAutoplay() {
+        if (prenupIsAutoplayActive) {
+            prenupAutoplayInterval = setInterval(nextPrenupSlide, 4000);
+        }
+    }
+    
+    function stopPrenupAutoplay() {
+        clearInterval(prenupAutoplayInterval);
+    }
+    
+    function resetPrenupAutoplay() {
+        stopPrenupAutoplay();
+        if (prenupIsAutoplayActive) {
+            startPrenupAutoplay();
+        }
+    }
+    
+    function togglePrenupAutoplay() {
+        const autoplayToggle = document.getElementById('autoplayToggle');
+        prenupIsAutoplayActive = !prenupIsAutoplayActive;
+        
+        if (autoplayToggle) {
+            autoplayToggle.classList.toggle('paused', !prenupIsAutoplayActive);
+        }
+        
+        if (prenupIsAutoplayActive) {
+            startPrenupAutoplay();
+        } else {
+            stopPrenupAutoplay();
+        }
+    }
+    
+    // Lightbox functionality
+    function openPrenupLightbox() {
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+        const slides = document.querySelectorAll('#prenupCarouselTrack .carousel-slide');
+        const currentSlide = slides[prenupCurrentSlide];
+        
+        if (!lightboxModal || !currentSlide) return;
+        
+        if (lightboxImage) {
+            lightboxImage.src = currentSlide.dataset.image || '';
+        }
+        if (lightboxCaption) {
+            lightboxCaption.textContent = currentSlide.dataset.caption || '';
+        }
+        if (lightboxCounter) {
+            lightboxCounter.textContent = `${prenupCurrentSlide + 1} / ${prenupTotalSlides}`;
+        }
+        
+        lightboxModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        stopPrenupAutoplay();
+    }
+    
+    function closePrenupLightbox() {
+        const lightboxModal = document.getElementById('lightboxModal');
+        if (!lightboxModal) return;
+        
+        lightboxModal.classList.remove('active');
+        document.body.style.overflow = '';
+        if (prenupIsAutoplayActive) {
+            startPrenupAutoplay();
+        }
+    }
+    
+    function lightboxNextPrenup() {
+        nextPrenupSlide();
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+        const slides = document.querySelectorAll('#prenupCarouselTrack .carousel-slide');
+        const currentSlide = slides[prenupCurrentSlide];
+        
+        if (currentSlide) {
+            if (lightboxImage) lightboxImage.src = currentSlide.dataset.image || '';
+            if (lightboxCaption) lightboxCaption.textContent = currentSlide.dataset.caption || '';
+            if (lightboxCounter) lightboxCounter.textContent = `${prenupCurrentSlide + 1} / ${prenupTotalSlides}`;
+        }
+    }
+    
+    function lightboxPrevPrenup() {
+        prevPrenupSlide();
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+        const slides = document.querySelectorAll('#prenupCarouselTrack .carousel-slide');
+        const currentSlide = slides[prenupCurrentSlide];
+        
+        if (currentSlide) {
+            if (lightboxImage) lightboxImage.src = currentSlide.dataset.image || '';
+            if (lightboxCaption) lightboxCaption.textContent = currentSlide.dataset.caption || '';
+            if (lightboxCounter) lightboxCounter.textContent = `${prenupCurrentSlide + 1} / ${prenupTotalSlides}`;
+        }
+    }
+    
+    // Initialize carousel
+    function initPrenupCarousel() {
+        // Event listeners for navigation buttons
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const autoplayToggle = document.getElementById('autoplayToggle');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        
+        if (prevBtn) prevBtn.addEventListener('click', prevPrenupSlide);
+        if (nextBtn) nextBtn.addEventListener('click', nextPrenupSlide);
+        if (autoplayToggle) autoplayToggle.addEventListener('click', togglePrenupAutoplay);
+        
+        // Fullscreen functionality
+        if (fullscreenBtn) {
+            fullscreenBtn.addEventListener('click', () => {
+                const mainCarousel = document.getElementById('mainCarousel');
+                if (!mainCarousel) return;
+                
+                if (mainCarousel.requestFullscreen) {
+                    mainCarousel.requestFullscreen();
+                } else if (mainCarousel.webkitRequestFullscreen) {
+                    mainCarousel.webkitRequestFullscreen();
+                } else if (mainCarousel.msRequestFullscreen) {
+                    mainCarousel.msRequestFullscreen();
+                }
+            });
+        }
+        
+        // Dot navigation
+        const dots = document.querySelectorAll('#prenupCarouselDots .carousel-dot-minimal');
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => goToPrenupSlide(index));
+        });
+        
+        // Thumbnail navigation
+        const thumbnails = document.querySelectorAll('#thumbnailGrid .thumbnail-item');
+        thumbnails.forEach((thumbnail, index) => {
+            thumbnail.addEventListener('click', () => goToPrenupSlide(index));
+        });
+        
+        // Lightbox events
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        const lightboxModal = document.getElementById('lightboxModal');
+        
+        if (lightboxClose) lightboxClose.addEventListener('click', closePrenupLightbox);
+        if (lightboxPrev) lightboxPrev.addEventListener('click', lightboxPrevPrenup);
+        if (lightboxNext) lightboxNext.addEventListener('click', lightboxNextPrenup);
+        
+        // Open lightbox when clicking on carousel
+        const carouselTrack = document.getElementById('prenupCarouselTrack');
+        if (carouselTrack) {
+            carouselTrack.addEventListener('click', (e) => {
+                if (!e.target.closest('.carousel-nav-btn-minimal') && 
+                    !e.target.closest('.carousel-dots-minimal') &&
+                    !e.target.closest('.carousel-autoplay-controls') &&
+                    !e.target.closest('.fullscreen-btn')) {
+                    openPrenupLightbox();
+                }
+            });
+        }
+        
+        // Close lightbox when clicking outside
+        if (lightboxModal) {
+            lightboxModal.addEventListener('click', (e) => {
+                if (e.target.id === 'lightboxModal') {
+                    closePrenupLightbox();
+                }
+            });
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const lightboxActive = lightboxModal && lightboxModal.classList.contains('active');
+            
+            if (e.key === 'Escape' && lightboxActive) {
+                closePrenupLightbox();
+            }
+            
+            if (!lightboxActive) {
+                if (e.key === 'ArrowLeft') prevPrenupSlide();
+                if (e.key === 'ArrowRight') nextPrenupSlide();
+            } else {
+                if (e.key === 'ArrowLeft') lightboxPrevPrenup();
+                if (e.key === 'ArrowRight') lightboxNextPrenup();
+            }
+        });
+        
+        // Pause autoplay on hover
+        const mainCarousel = document.getElementById('mainCarousel');
+        if (mainCarousel) {
+            mainCarousel.addEventListener('mouseenter', stopPrenupAutoplay);
+            mainCarousel.addEventListener('mouseleave', () => {
+                if (prenupIsAutoplayActive) {
+                    startPrenupAutoplay();
+                }
+            });
+        }
+        
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        let touchStartY = 0;
+        let touchEndY = 0;
+        
+        if (mainCarousel) {
+            mainCarousel.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+                mainCarousel.classList.add('swiping');
+            }, { passive: true });
+            
+            mainCarousel.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                touchEndY = e.changedTouches[0].screenY;
+                mainCarousel.classList.remove('swiping');
+                handlePrenupSwipe();
+            }, { passive: true });
+        }
+        
+        function handlePrenupSwipe() {
+            const swipeThreshold = 50;
+            const diffX = touchStartX - touchEndX;
+            const diffY = Math.abs(touchStartY - touchEndY);
+            
+            // Only trigger if horizontal swipe is more significant than vertical
+            if (Math.abs(diffX) > swipeThreshold && Math.abs(diffX) > diffY) {
+                if (diffX > 0) {
+                    nextPrenupSlide();
+                } else {
+                    prevPrenupSlide();
+                }
+            }
+        }
+        
+        // Initialize
+        updatePrenupPhotoInfo();
+        startPrenupAutoplay();
+    }
+    
+    // Initialize when DOM is ready
+    if (document.getElementById('prenupCarouselTrack')) {
+        initPrenupCarousel();
+    }
+});
+</script>
+</body>
+</html>
